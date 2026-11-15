@@ -1,0 +1,12 @@
+{
+  "name": "ccar-f-study-companion",
+  "private": true,
+  "scripts": {
+    "diagrams": "python3 scripts/render_diagrams.py",
+    "build": "mdbook build",
+    "check": "python3 scripts/check_book.py"
+  },
+  "devDependencies": {
+    "mermaid": "13.0.0-alpha.3"
+  }
+}

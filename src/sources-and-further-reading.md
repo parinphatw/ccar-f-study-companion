@@ -67,3 +67,12 @@ The chapter prose, fictional Northstar examples, and practice questions were pre
 The Vkorost Foundations repository identifies its prose as [CC BY-NC-SA 4.0](https://github.com/vkorost/claude-certified-architect-guide/blob/main/LICENSE-PROSE) and its code as [MIT](https://github.com/vkorost/claude-certified-architect-guide/blob/main/LICENSE-CODE). Its text, diagrams, and code are not included in this book. Consult each upstream license before reusing upstream material.
 
 The site is built with [mdBook](https://github.com/rust-lang/mdBook), licensed under [MPL-2.0](https://github.com/rust-lang/mdBook/blob/master/LICENSE). Generated assets retain their upstream licensing; see the repository’s third-party notice. Public access does not imply that third-party material is relicensed.
+
+
+## Diagrams and image credits
+
+The flow diagrams in the chapters were created for this companion and rendered with [Mermaid.js](https://mermaid.js.org/intro/v13-alpha), version 13.0.0-alpha.3, used only during image generation. The book includes the resulting SVG images locally. Readers do not need a remote diagram service, and the explanations remain available if images are disabled.
+
+Chapter 5 also includes an unmodified overview image from the [official Model Context Protocol documentation](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/images/mcp-simple-diagram.png), credited to the Model Context Protocol contributors. It is reused under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), as stated in the repository's [documentation license](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/LICENSE). Attribution also appears beside the image.
+
+Other official articles remain linked reading. Their images were not copied when permission to redistribute them was unclear.

@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/reading-1d51f336.css">
+        <link rel="stylesheet" href="theme/reading-43c4cf41.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-88eb9741.js";
+            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -180,28 +180,94 @@
                     <main>
                         <h1 id="10-evaluate-the-whole-system"><a class="header" href="#10-evaluate-the-whole-system">10 Evaluate the whole system</a></h1>
 <h2 id="the-decision"><a class="header" href="#the-decision">The decision</a></h2>
-<p>Measure whether the application solves the user’s task, not merely whether the final paragraph sounds convincing.</p>
-<p><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Official evaluation guidance</a> emphasizes measurable success criteria and representative tests. Use deterministic checks for exact properties and clear rubrics for judgments that require interpretation. Held-out cases and edge cases help reveal whether a change generalizes.</p>
+<p>Measure whether the application completes the user’s task correctly. A convincing final paragraph is only one part of that result.</p>
+<p><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Official evaluation guidance</a> emphasizes measurable success criteria and representative tests. Use deterministic checks for exact properties. Use clear rubrics for judgments that need interpretation. Held-out cases and edge cases help show whether a change works beyond the examples used during development.</p>
 <h2 id="build-a-compact-evaluation-set"><a class="header" href="#build-a-compact-evaluation-set">Build a compact evaluation set</a></h2>
-<p>For Northstar, include easy order lookups, missing orders, multiple matching customers, stale delivery estimates, conflicting policy documents, inaccessible records, and tool outages. Add malicious instructions inside retrieved tickets. Each case should state the expected behavior, allowed actions, required evidence, and unacceptable outcomes.</p>
-<p>Measure several dimensions separately. A reply can be accurate but unauthorized. A safe answer can be unnecessarily unhelpful. A low-cost run can omit essential evidence. Track task completion, unsupported claims, unauthorized actions, latency, cost, and escalation quality rather than compressing everything prematurely into one number.</p>
-<h2 id="worked-example"><a class="header" href="#worked-example">Worked example</a></h2>
-<p>A new prompt improves average answer quality but issues credits in two cases where approval was missing. The average score hides a critical regression. Treat authorization violations as a release-blocking condition, not merely a small deduction balanced by better tone.</p>
-<p>A grader model can help scale qualitative review, but it is another imperfect component. Give it a rubric, compare its judgments with human review, and inspect disagreement cases. Do not assume two models agreeing establishes ground truth when both saw the same misleading evidence.</p>
-<h2 id="independent-and-multi-pass-review"><a class="header" href="#independent-and-multi-pass-review">Independent and multi pass review</a></h2>
-<p>A fresh reviewer should inspect the change, requirements, and tests without inheriting the generator’s persuasive rationale. Independence reduces shared assumptions, but does not guarantee correctness. For a broad change, review each file for local issues and then run a distinct pass over cross-file contracts and data flow. Otherwise local passes can miss a mismatch between a caller and its callee. Requiring majority agreement among repeated reviews can suppress a real issue seen by only one reviewer; verify the evidence instead. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=19">Exam guide, objective 4.6</a></p>
+<p>For Northstar, include cases covering:</p>
+<ul>
+<li>Straightforward order lookups and missing orders.</li>
+<li>Multiple matching customers.</li>
+<li>Stale delivery estimates and conflicting policy documents.</li>
+<li>Inaccessible records and tool outages.</li>
+<li>Malicious instructions inside retrieved tickets.</li>
+</ul>
+<p>For each case, specify the expected behavior, allowed actions, required evidence, and unacceptable outcomes.</p>
+<p>Measure dimensions separately. A reply can be accurate but unauthorized. A safe answer can still be unnecessarily unhelpful. A cheap run can omit essential evidence.</p>
+<p>Track task completion, unsupported claims, unauthorized actions, latency, cost, and escalation quality. Keep those results visible before deciding whether a combined score is useful.</p>
+<p><span id="worked-example"></span></p>
+<h2 id="example-a-better-average-hides-an-unsafe-change"><a class="header" href="#example-a-better-average-hides-an-unsafe-change">Example: A better average hides an unsafe change</a></h2>
+<section class="worked-example" aria-labelledby="example-10-title">
+<p class="example-label">Worked example</p>
+
+<h3 id="example-10-title">Treat unauthorized credits as a release blocker</h3>
+
+<p><strong>Situation:</strong> A new Northstar prompt improves average answer quality. However, it issues credits in two test cases without the required approval.</p>
+<p><strong>What the average misses:</strong> Better wording in other cases can raise the overall score while hiding a serious authorization failure.</p>
+<p><strong>Decision:</strong> Block the release until the authorization failures are fixed. Do not treat them as small deductions that better tone can offset.</p>
+<p class="example-takeaway"><strong>Takeaway:</strong> Keep safety-critical failures visible and give them their own release criteria.</p>
+
+</section>
+<p>A grader model can help review more cases, but its judgments also need checking. Give it a rubric, compare its decisions with human review, and inspect disagreements. Two models can agree because both saw the same misleading evidence. Their agreement alone does not establish ground truth.</p>
+<p><span id="multi-instance-and-multi-pass-review"></span></p>
+<p><span id="independent-and-multi-pass-review"></span></p>
+<h2 id="independent-review-and-separate-review-passes"><a class="header" href="#independent-review-and-separate-review-passes">Independent review and separate review passes</a></h2>
+<p>Give a fresh reviewer the change, requirements, and tests. Avoid supplying the generator’s persuasive explanation as the starting point. This reduces shared assumptions, although it cannot guarantee correctness.</p>
+<p>For a broad change, use two kinds of review:</p>
+<ol>
+<li><strong>Local review:</strong> Inspect each file for problems within that file.</li>
+<li><strong>Cross-file review:</strong> Check interfaces and data flow between files. A caller and the function it calls may disagree even when each looks reasonable in isolation.</li>
+</ol>
+<p>Do not dismiss an issue simply because most repeated reviews missed it. A majority rule can suppress a real problem found by one reviewer. Check the evidence behind the finding. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=19">Exam guide, objective 4.6</a></p>
 <h2 id="calibrate-human-review"><a class="header" href="#calibrate-human-review">Calibrate human review</a></h2>
-<p>A self-reported confidence score is a signal to test, not a probability to trust automatically. Compare field-level confidence against labeled examples and choose thresholds from observed errors. Segment results by document family and field. An excellent overall extraction score may hide weak performance on handwritten totals or unusual invoice layouts.</p>
-<p>Route ambiguous, conflicting, or low-confidence results to human review. Also take stratified random samples from supposedly high-confidence outputs, including uncommon document types. That ongoing audit catches confidently wrong patterns and distribution changes. Review capacity is limited, so prioritize risk and observed error rates rather than inspecting only the easiest cases. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=22">Exam guide, objective 5.5</a></p>
+<p>A model’s self-reported confidence is a signal to test. Do not automatically interpret it as a reliable probability.</p>
+<p>Compare confidence for individual fields with labeled examples. Set review thresholds using the errors you observe. Break results down by document family and field. A strong overall extraction score can hide poor performance on handwritten totals or unusual invoice layouts.</p>
+<p>Send ambiguous, conflicting, and low-confidence results to human review. Also audit some supposedly high-confidence results:</p>
+<ul>
+<li>Take random samples within relevant groups, including uncommon document types. This is stratified sampling.</li>
+<li>Look for patterns where the model is confidently wrong.</li>
+<li>Watch for changes in the kinds of documents arriving.</li>
+</ul>
+<p>Review capacity is limited. Prioritize risk and observed error rates rather than reviewing only the easiest cases. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=22">Exam guide, objective 5.5</a></p>
 <h2 id="optimize-the-measured-bottleneck"><a class="header" href="#optimize-the-measured-bottleneck">Optimize the measured bottleneck</a></h2>
-<p>If retrieval dominates latency, shorten or parallelize independent retrieval rather than changing the wording of the final prompt. If generation dominates, reduce unnecessary output length or evaluate a suitable model. If repeated stable context dominates cost, investigate <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">prompt caching</a>. Caching reuses prompt-prefix computation; it is not a cache of verified final answers and does not make stale facts current.</p>
-<p>For large sets of independent, nonurgent requests, <a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">asynchronous batch processing</a> can be more appropriate than interactive requests. Do not put a user waiting for an immediate support answer behind an offline batch merely because batching is cheaper.</p>
-<p>The July 2026 guide describes Message Batches as offering 50 percent cost savings with processing up to 24 hours, rather than an interactive latency promise. Correlate results using custom_id, not returned order. Inspect each outcome and resubmit only failed requests after correcting the cause. A single batch request does not run an interactive client-tool loop that executes a tool and sends its result back mid-request. Test prompts on representative samples before sending the full workload. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=18">Exam guide, objective 4.5</a></p>
-<p>For an original scheduling example, a document arriving just after a five-hour submission boundary can wait nearly five hours before submission and then up to 24 hours for processing. That is almost 29 hours before downstream overhead. If the service target is 30 hours, leave enough margin for that overhead and failures; do not confuse average completion with a guaranteed deadline.</p>
+<p>Measure where time and money go before changing the system:</p>
+<ul>
+<li><strong>Retrieval takes most of the time:</strong> Shorten retrieval or run independent retrieval operations in parallel.</li>
+<li><strong>Generation takes most of the time:</strong> Reduce unnecessary output length or evaluate a suitable model.</li>
+<li><strong>Repeated stable context drives cost:</strong> Investigate <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">prompt caching</a>.</li>
+</ul>
+<p>Prompt caching reuses computation for a prompt prefix. It does not cache verified final answers or make stale information current.</p>
+<p><span id="batching-and-deadlines"></span></p>
+<h2 id="choose-batching-for-work-that-can-wait"><a class="header" href="#choose-batching-for-work-that-can-wait">Choose batching for work that can wait</a></h2>
+<p><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">Asynchronous batch processing</a> can suit large sets of independent, nonurgent requests. It is a poor fit for a customer waiting for an immediate support answer, even if it costs less.</p>
+<p>The July 2026 guide describes Message Batches as offering 50 percent cost savings with processing taking up to 24 hours. That is not an interactive response-time promise.</p>
+<p>When using batches:</p>
+<ul>
+<li>Match results to requests using <code>custom_id</code>, not the order in which results are returned.</li>
+<li>Inspect each outcome. Correct the cause of failures and resubmit only the failed requests.</li>
+<li>Test the prompt on representative samples before sending the full workload.</li>
+<li>Do not expect a single batch request to perform an interactive client-tool loop. It does not execute a client tool and accept the tool’s result back in the middle of that request.</li>
+</ul>
+<p><a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=18">Exam guide, objective 4.5</a></p>
+<h2 id="example-count-waiting-time-before-submission"><a class="header" href="#example-count-waiting-time-before-submission">Example: Count waiting time before submission</a></h2>
+<section class="worked-example" aria-labelledby="example-10-batch-title">
+<p class="example-label">Worked example</p>
+
+<h3 id="example-10-batch-title">Check whether a batch schedule can meet a 30-hour target</h3>
+
+<p><strong>Situation:</strong> A document-processing workflow submits a batch every five hours. Its service target is 30 hours from document arrival.</p>
+<ol>
+<li>A document arrives just after a submission boundary. It can wait almost <strong>5 hours</strong> for the next batch.</li>
+<li>Processing can then take up to <strong>24 hours</strong> under the guide’s stated window.</li>
+<li>The total is almost <strong>29 hours</strong>, before downstream overhead or recovery from failures.</li>
+</ol>
+<p><strong>Decision:</strong> Check that the schedule leaves enough margin for that remaining work. A good average completion time is not a guaranteed deadline.</p>
+<p class="example-takeaway"><strong>Takeaway:</strong> Measure the full time from arrival to finished result, including the wait before batch submission.</p>
+
+</section>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>
 <li>Evaluate actions, evidence, failures, and final output together.</li>
-<li>Keep safety-critical failures visible rather than hiding them in an average.</li>
+<li>Keep safety-critical failures visible instead of hiding them in an average.</li>
 <li>Optimize the component measured to be expensive or slow.</li>
 </ul>
 <h2 id="recall-questions"><a class="header" href="#recall-questions">Recall questions</a></h2>

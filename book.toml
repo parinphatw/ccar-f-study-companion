@@ -24,3 +24,7 @@ use-boolean-and = true
 
 [output.html.print]
 enable = true
+
+[preprocessor.mermaid-local]
+command = "python3 scripts/mermaid-preprocessor.py"
+renderers = ["html"]

@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/reading-1d51f336.css">
+        <link rel="stylesheet" href="theme/reading-43c4cf41.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-88eb9741.js";
+            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -180,24 +180,84 @@
                     <main>
                         <h1 id="2-build-a-correct-tool-execution-loop"><a class="header" href="#2-build-a-correct-tool-execution-loop">2 Build a correct tool execution loop</a></h1>
 <h2 id="the-decision"><a class="header" href="#the-decision">The decision</a></h2>
-<p>A model proposes a tool call; your runtime decides whether and how to execute it. Treat the loop as a state machine, not a conversation that happens to contain function names.</p>
-<p>For <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">client tools in the Messages API</a>, Claude returns tool_use blocks and a tool_use stop reason. The application executes the requested operations and <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">returns tool_result blocks matched by tool_use_id</a>. Preserve the assistant content when extending the conversation. Tool results belong in the subsequent user message, with result blocks before ordinary text. A client-side failure can be reported using is_error. Server tools execute on Anthropic infrastructure instead.</p>
-<h2 id="reason-about-states"><a class="header" href="#reason-about-states">Reason about states</a></h2>
-<p>A robust loop has at least five conceptual states: model response received, requested action validated, action executed or rejected, result recorded, and next model step requested. It also needs terminal states for a completed response, refusal, exhausted budget, cancellation, and unrecoverable failure. A truncated response is not the same as a completed answer.</p>
-<p>The runtime should validate tool names and arguments, enforce permission checks, and track the result of each operation. Do not let a sentence such as “the refund is complete” substitute for a successful refund receipt. Conversely, if the operation succeeded but the explanation step failed, do not execute the operation again merely to obtain a nicer final answer.</p>
-<h2 id="worked-example"><a class="header" href="#worked-example">Worked example</a></h2>
-<p>Claude requests get_order with order_id N104. The application checks access, retrieves the record, and records the response with its call identifier. Claude then requests issue_credit. The runtime confirms eligibility and authorization, executes once using a stable idempotency key, and stores the credit receipt. Only then should a final answer state that credit was issued.</p>
-<p>Suppose the credit service times out after submission. The outcome is uncertain. Query the operation status or reconcile using the idempotency key before retrying. Treating timeout as proof that nothing happened can create duplicate credits.</p>
-<h2 id="stop-conditions-are-not-interchangeable"><a class="header" href="#stop-conditions-are-not-interchangeable">Stop conditions are not interchangeable</a></h2>
-<p>For the blueprint’s core loop, continue tool processing on stop_reason equal to tool_use and terminate a normal completed model turn on end_turn. Do not detect completion by searching the assistant’s text for phrases such as “done,” and do not assume that any text block means the work is finished. An iteration ceiling is an operational safeguard, not the primary definition of successful completion. If that ceiling is reached, report an incomplete or escalated state. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=5">Exam guide, objective 1.1</a></p>
-<h2 id="pseudocode-to-remember"><a class="header" href="#pseudocode-to-remember">Pseudocode to remember</a></h2>
-<p>Start with the authorized goal and a bounded budget. Request a model response. Preserve its content. If tools were requested, validate each call, enforce authorization, execute or return an informative error, append correlated results, and continue. If the response is final, verify completion evidence and stop. For other stop conditions, handle the specific condition rather than guessing from prose.</p>
-<p>This is a conceptual outline, not a drop-in SDK implementation. Production code must also handle streaming, cancellation, API errors, model-specific content blocks, and persistence.</p>
+<p><strong>A model requests an action. Your runtime decides whether and how to execute it.</strong> A tool call is a request, not proof that anything happened.</p>
+<p>Build the execution loop around explicit states and results. Do not rely on the model’s wording to decide whether an operation succeeded.</p>
+<h2 id="follow-the-message-structure"><a class="header" href="#follow-the-message-structure">Follow the message structure</a></h2>
+<p>For <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">client tools in the Messages API</a>, Claude returns <code>tool_use</code> blocks and a <code>tool_use</code> stop reason. The application executes the requested operations. It then <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">returns <code>tool_result</code> blocks matched by <code>tool_use_id</code></a>.</p>
+<p>When continuing the conversation:</p>
+<ol>
+<li>Preserve the assistant’s response content.</li>
+<li>Put the tool results in the subsequent user message.</li>
+<li>Match each result to its original call using <code>tool_use_id</code>.</li>
+<li>Place the result blocks before any ordinary text in that user message.</li>
+<li>Use <code>is_error</code> when reporting a client-side tool failure.</li>
+</ol>
+<p>Client tools run through the application. Server tools execute on Anthropic infrastructure instead.</p>
+<p><span id="reason-about-states"></span></p>
+<h2 id="track-each-stage-of-execution"><a class="header" href="#track-each-stage-of-execution">Track each stage of execution</a></h2>
+<p>A robust loop tracks at least these five stages:</p>
+<ol>
+<li>Receive the model response.</li>
+<li>Validate the requested action.</li>
+<li>Execute or reject the action.</li>
+<li>Record the result.</li>
+<li>Request the next model step.</li>
+</ol>
+<p>The following diagram shows the normal client-tool cycle. Other stop conditions need their own handling.</p>
+<figure class="concept-diagram">
+<a class="diagram-image-link" href="diagrams/2-build-a-correct-tool-execution-loop-1.svg" aria-label="Open full-size diagram: A client-tool execution loop"><img src="diagrams/2-build-a-correct-tool-execution-loop-1.svg" alt="The runtime requests a model response, checks its stop reason, validates and executes or rejects tool requests, records matching results, and continues. A normal completed turn exits the loop, while other conditions require separate handling." width="653" height="618" decoding="async"></a>
+<figcaption><strong>A client-tool execution loop.</strong> The runtime requests a model response, checks its stop reason, validates and executes or rejects tool requests, records matching results, and continues. A normal completed turn exits the loop, while other conditions require separate handling.</figcaption>
+</figure>
+<p>Also define terminal states for completion, refusal, an exhausted budget, cancellation, and unrecoverable failure. A truncated response is not a completed answer.</p>
+<p>The runtime must check tool names, arguments, and permissions. It must also track what each operation actually did. The sentence “the refund is complete” cannot replace a successful refund receipt. If the refund succeeds but the final explanation fails, keep the receipt. Do not issue another refund just to produce a better final answer.</p>
+<p><span id="worked-example"></span></p>
+<h2 id="example-issue-a-credit-without-issuing-it-twice"><a class="header" href="#example-issue-a-credit-without-issuing-it-twice">Example: Issue a credit without issuing it twice</a></h2>
+<section class="worked-example" aria-labelledby="example-2-title">
+<p class="example-label">Worked example</p>
+
+<h3 id="example-2-title">Use the operation record as evidence</h3>
+
+<p><strong>Situation:</strong> Claude requests <code>get_order</code> with <code>order_id</code> set to <code>N104</code>. After reviewing the result, it requests <code>issue_credit</code>.</p>
+<p><strong>Normal path:</strong></p>
+<ol>
+<li>The application checks access to the order and retrieves it.</li>
+<li>It records the order result with the matching call identifier.</li>
+<li>Before issuing credit, the runtime checks eligibility and authorization.</li>
+<li>It executes the credit operation once, using a stable idempotency key, and stores the receipt.</li>
+<li>The final answer can now state that the credit was issued.</li>
+</ol>
+<p><strong>What if the credit service times out?</strong> The request may have succeeded even though no response arrived. Query the operation’s status or reconcile it using the idempotency key before retrying.</p>
+<p><strong>Outcome:</strong> A receipt supports a success claim. A timeout leaves the outcome uncertain until the runtime checks it.</p>
+<p class="example-takeaway"><strong>Takeaway:</strong> Check an uncertain write before retrying. A timeout does not prove that nothing happened.</p>
+
+</section>
+<p><span id="stop-conditions-are-not-interchangeable"></span></p>
+<h2 id="distinguish-the-stop-conditions"><a class="header" href="#distinguish-the-stop-conditions">Distinguish the stop conditions</a></h2>
+<p>For the exam blueprint’s core loop:</p>
+<ul>
+<li>Continue tool processing when <code>stop_reason</code> is <code>tool_use</code>.</li>
+<li>End a normal completed model turn when <code>stop_reason</code> is <code>end_turn</code>.</li>
+<li>Handle other stop conditions according to their meaning.</li>
+</ul>
+<p>Do not search the assistant’s text for words such as “done.” A response can contain text and still require tool processing.</p>
+<p>An iteration ceiling limits how long the loop may run. It does not define success. If the ceiling is reached before the work finishes, report an incomplete or escalated state. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=5">Exam guide, objective 1.1</a></p>
+<p><span id="pseudocode-to-remember"></span></p>
+<h2 id="loop-outline-to-remember"><a class="header" href="#loop-outline-to-remember">Loop outline to remember</a></h2>
+<ol>
+<li>Start with an authorized goal and a bounded budget.</li>
+<li>Request a model response and preserve its content.</li>
+<li>If tools are requested, validate each call and enforce authorization.</li>
+<li>Execute each permitted call or return an informative error.</li>
+<li>Append results matched to their calls, then continue the loop.</li>
+<li>If the response is final, verify the evidence for any completion claim and stop.</li>
+<li>For any other stop condition, handle the specific condition rather than guessing from prose.</li>
+</ol>
+<p>This is a conceptual outline, not a drop-in SDK implementation. Production code also needs to handle streaming, cancellation, API errors, model-specific content blocks, and persistence.</p>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>
-<li>A request to use a tool is not evidence of execution.</li>
+<li>A tool request is not evidence that the tool ran.</li>
 <li>Preserve call identifiers and the required message structure.</li>
-<li>Bound the loop and distinguish failure from uncertain execution.</li>
+<li>Bound the loop, and distinguish a known failure from an uncertain outcome.</li>
 </ul>
 <h2 id="recall-questions"><a class="header" href="#recall-questions">Recall questions</a></h2>
 <ol>

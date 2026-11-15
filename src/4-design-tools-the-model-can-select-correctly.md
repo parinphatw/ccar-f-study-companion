@@ -2,41 +2,102 @@
 
 ## The decision
 
-Make the right operation easy to identify and hard to misuse. Tool design affects both selection and execution quality.
+**Make the right operation easy to identify and hard to misuse.** Tool design affects both which tool the model chooses and how well it supplies the arguments.
 
-A [custom tool definition](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) includes a name, description, and input_schema. A useful description explains the operation, when to use it, and relevant limitations. Detailed schemas make parameters less ambiguous; examples can clarify intended inputs.
+A [custom tool definition](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) includes a `name`, `description`, and `input_schema`. The description should explain what the tool does, when to use it, and its limits. The schema should make the parameters clear. Examples can show the intended inputs.
 
-## Describe boundaries rather than marketing
+<span id="describe-boundaries-rather-than-marketing"></span>
 
-Compare “Search customer information” with “Find orders by exact order ID or customer email. Returns order IDs and status only. Does not issue refunds or search support messages.” The second description distinguishes neighboring tools and limits mistaken expectations.
+## Describe what a tool does and where it stops
 
-A narrow tool surface often improves safety and testability. Separate read_order from issue_credit because their authority requirements differ. Avoid a generic execute_action tool with an arbitrary action string if a small set of explicit operations would represent the task accurately. However, splitting every tiny step can increase round trips. Choose a boundary that matches a meaningful operation and an enforceable permission.
+“Search customer information” is too broad. It does not tell the model which records the tool searches or what it returns.
 
-## Worked example
+A clearer description is:
 
-Northstar has search_orders and search_tickets. Claude repeatedly uses search_tickets for an order number because both descriptions say “find customer records.” Rename or clarify the tools and add examples of the identifiers each accepts. Increasing model size is not the first remedy for an unclear interface.
+“Find orders by exact order ID or customer email. Returns order IDs and status only. Does not issue refunds or search support messages.”
 
-For issue_credit, use integer minor currency units or a carefully specified decimal representation. Define the currency, order identifier, reason code, and authorization reference. The backend should check maximum amount and eligibility using trusted state. A schema can require amount to be an integer; it cannot by itself prove that the customer is eligible.
+This helps the model distinguish the tool from nearby alternatives. It also prevents the model from expecting capabilities the tool does not have.
 
-## Control selection without confusing it with authorization
+Choose tool boundaries that match meaningful operations and enforceable permissions:
 
-The guide distinguishes tool_choice auto, any, and a forced named tool. Auto permits a text-only response. Any requires a tool selection, but does not specify which available tool. A forced selection, expressed as a type of tool with its name, is useful when a particular extraction must happen before enrichment. Process that result before allowing dependent steps. Tool choice directs the model; it does not prove user approval or enforce business prerequisites. Check model and mode compatibility in the current API. [Exam guide, objectives 2.3 and 4.3](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=10)
+- Separate `read_order` from `issue_credit` because they require different authority.
+- Prefer a small set of explicit operations over a generic `execute_action` tool with an arbitrary action string.
+- Avoid splitting every tiny step into a separate tool. That can add unnecessary round trips.
 
-Give each worker the tools needed for its role. If a synthesis worker repeatedly needs simple source verification, a narrowly scoped verify_fact tool may avoid needless coordinator round trips. Deep research can still go through the research worker. This is a measured exception to separation of duties, not a reason to give every agent every capability.
+A narrower set of well-defined operations is often easier to test and secure.
 
-Also inspect the system prompt when routing goes wrong. A rule associating every mention of “document” with one tool can override the distinction you intended in otherwise clear tool descriptions.
+<span id="worked-example"></span>
 
-## Design useful errors
+## Example: Fix two tools that keep being confused
 
-A result such as “failed” gives the model no safe next step. A better error distinguishes missing information, invalid arguments, permission denial, transient service outage, and an operation with uncertain status. Include actionable details without secrets: “Order ID format invalid; expected N followed by digits” or “Access denied; additional retries will not help.”
+<section class="worked-example" aria-labelledby="example-4-title">
 
-Keep sensitive internals out of model-visible errors. Database credentials, stack traces containing tokens, and unrelated customer records are not helpful recovery information.
+<p class="example-label">Worked example</p>
+
+<h3 id="example-4-title">Make order lookup and ticket search distinct</h3>
+
+**Situation:** Northstar provides `search_orders` and `search_tickets`. Both descriptions say “find customer records.” Claude repeatedly selects `search_tickets` when given an order number.
+
+**Fix:** Rename or clarify the tools, and give examples of the identifiers each one accepts. Make it clear which tool searches orders and which searches support tickets.
+
+**Expected result:** The model has enough information to choose between the tools. Increasing model size is not the first remedy for an unclear interface.
+
+**Apply the same care to a write tool:** For `issue_credit`, specify:
+
+- The amount, using integer minor currency units or a carefully defined decimal format
+- The currency
+- The order identifier
+- The reason code
+- The authorization reference
+
+The backend must check the maximum amount and the customer's eligibility against trusted state. A schema can require an integer amount, but it cannot prove that a customer qualifies for credit.
+
+<p class="example-takeaway"><strong>Takeaway:</strong> Clear descriptions guide selection. Schemas validate argument shape. Backend checks enforce eligibility and authority.</p>
+
+</section>
+
+<span id="control-selection-without-confusing-it-with-authorization"></span>
+
+## Separate tool choice from authorization
+
+The exam guide distinguishes three `tool_choice` options:
+
+- **`auto`:** The model may choose a tool or return only text.
+- **`any`:** The model must choose a tool, but the setting does not specify which available tool.
+- **A named tool:** A choice with `type` set to `tool` and the tool's `name` forces that selection.
+
+A forced tool choice can be useful when a particular extraction must happen before enrichment. Process the extraction result before allowing the dependent step.
+
+Tool choice directs the model. It does not establish user approval or enforce business prerequisites. Check the current API for model and mode compatibility. [Exam guide, objectives 2.3 and 4.3](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=10)
+
+Give each worker the tools its role needs. For example, a synthesis worker may repeatedly need to verify simple source facts. A narrow `verify_fact` tool can avoid unnecessary trips back to the coordinator, while deeper research stays with the research worker. Add this capability for a demonstrated need rather than giving every agent every tool.
+
+When tool selection goes wrong, inspect the system prompt too. A rule that sends every mention of “document” to one tool can defeat otherwise clear tool descriptions.
+
+<span id="design-useful-errors"></span>
+
+## Return errors that support a safe next step
+
+“Failed” does not tell the model how to recover. Distinguish errors such as:
+
+- Missing information
+- Invalid arguments
+- Permission denial
+- A transient service outage
+- An operation whose outcome is uncertain
+
+Include useful details without exposing secrets. For example:
+
+- “Order ID format invalid; expected N followed by digits.”
+- “Access denied; additional retries will not help.”
+
+Keep database credentials, stack traces containing tokens, and unrelated customer records out of model-visible errors.
 
 ## Chapter summary
 
 - Descriptions should distinguish tools with overlapping names or purposes.
-- Schemas constrain shape; backend validation enforces meaning and authority.
-- Good errors make recovery possible without encouraging blind retries.
+- Schemas constrain argument shape; backend validation checks meaning and authority.
+- Useful errors support recovery without encouraging blind retries.
 
 ## Recall questions
 

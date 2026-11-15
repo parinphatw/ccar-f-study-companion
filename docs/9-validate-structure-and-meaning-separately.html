@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/reading-1d51f336.css">
+        <link rel="stylesheet" href="theme/reading-43c4cf41.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-88eb9741.js";
+            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -180,25 +180,87 @@
                     <main>
                         <h1 id="9-validate-structure-and-meaning-separately"><a class="header" href="#9-validate-structure-and-meaning-separately">9 Validate structure and meaning separately</a></h1>
 <h2 id="the-decision"><a class="header" href="#the-decision">The decision</a></h2>
-<p>Choose the right mechanism for each kind of correctness: output shape, factual support, business validity, and permission.</p>
-<p><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">Structured outputs</a> constrain responses to a supported schema; current Messages API documentation uses output_config.format for JSON output. Strict tool use is a related mechanism for tool names and input schemas. Schema compliance does not establish truth or business eligibility. Handle documented exceptions such as refusal or interrupted generation rather than assuming every API response is a usable business object.</p>
-<p>An ordinary input_schema alone does not guarantee valid tool inputs. In <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">current strict tool use</a>, enable strict: true on the tool definition for the supported schema guarantees. That distinction matters when translating the guide’s shorthand description of schema-enforced extraction into a real implementation. Strictness still does not validate the truth of extracted values.</p>
+<p>Check output structure, factual support, business rules, and permission separately. Passing one check does not imply that the others will pass.</p>
+<p><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">Structured outputs</a> constrain responses to a supported schema. Current Messages API documentation uses <code>output_config.format</code> for JSON output. Strict tool use provides a related mechanism for tool names and input schemas.</p>
+<p>These mechanisms check structure. They do not prove that a value is true or that a proposed action meets business rules. Also handle documented exceptions, such as a refusal or interrupted generation. Do not assume every API response contains a usable business object.</p>
+<p>An ordinary <code>input_schema</code> alone does not guarantee valid tool inputs. In <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">current strict tool use</a>, enable <code>strict: true</code> on the tool definition to obtain the supported schema guarantees. Keep this distinction in mind when turning the guide’s shorthand about schema-enforced extraction into code. Strictness still does not establish whether the extracted values are true.</p>
 <h2 id="a-layered-validation-pipeline"><a class="header" href="#a-layered-validation-pipeline">A layered validation pipeline</a></h2>
-<p>First confirm the request completed appropriately. Then parse and validate the expected structure. Next apply deterministic domain checks. Finally check evidence and authorization before any action. These layers catch different errors.</p>
-<p>For a credit recommendation, structure checks may require order_id, currency, amount_minor, and reason. Domain checks verify that the amount is nonnegative, the currency matches the order, and the proposed credit does not exceed the permitted amount. Evidence checks confirm the stated reason exists in the record. Authorization checks determine whether the system may actually issue the credit.</p>
-<h2 id="worked-example"><a class="header" href="#worked-example">Worked example</a></h2>
-<p>Claude returns a perfectly valid object recommending a credit of 9000 minor units. The order total is 6000. A schema that permits any nonnegative integer accepts the result, but the business validator rejects it. Tightening the schema helps for fixed bounds, yet dynamic limits still need trusted application state.</p>
-<p>A retry should explain the specific validation failure and provide the relevant evidence. Do not simply say “try harder.” Set a retry limit. If the evidence is missing or the policy is ambiguous, return an explicit review state instead of repeatedly forcing a confident answer.</p>
-<h2 id="model-uncertainty-in-the-schema"><a class="header" href="#model-uncertainty-in-the-schema">Model uncertainty in the schema</a></h2>
-<p>A required field can encourage fabrication if the actual input omits that information. Allow a deliberate unknown or needs_review representation when the task permits it. Distinguish zero from missing, an empty list from an unsuccessful search, and no qualifying records from no access to the data.</p>
-<p>For document extraction, include evidence references alongside fields when useful. A field value with a source location is easier to audit than an unsupported answer. Be careful when combining product features: consult current compatibility documentation rather than assuming every output mode works with every citation feature.</p>
-<p>Optional and nullable are different. An optional property may be absent from an object; a nullable property may be present with null as its value. Decide both separately, following the supported schema dialect. For categories, an enum can include unclear, or other with a detail field, so unusual inputs do not get forced into a false known category. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=17">Exam guide, objective 4.3</a></p>
-<p>For invoice extraction, keep stated_total separate from a total calculated by trusted code. Compare them and record conflict_detected when appropriate. A corrective request should include the original source, the failed extraction, and the specific validation error. If the required fact exists only in a missing attachment, retrieve that attachment when authorized or report the gap; repeated extraction cannot recover unavailable information.</p>
+<p>Apply checks in order:</p>
+<ol>
+<li><strong>Completion:</strong> Did the request finish in a way the application can use?</li>
+<li><strong>Structure:</strong> Can the result be parsed, and does it satisfy the expected schema?</li>
+<li><strong>Business rules:</strong> Do the values satisfy the application’s deterministic checks?</li>
+<li><strong>Evidence:</strong> Do the source records support the claims?</li>
+<li><strong>Authorization:</strong> May the system take the proposed action?</li>
+</ol>
+<p>Each layer answers a different question. A failure at one layer needs to be handled before an action proceeds.</p>
+<figure class="concept-diagram">
+<a class="diagram-image-link" href="diagrams/9-validate-structure-and-meaning-separately-1.svg" aria-label="Open full-size diagram: Five checks before taking an action"><img src="diagrams/9-validate-structure-and-meaning-separately-1.svg" alt="A result passes through completion, structure, business rule, evidence, and authorization checks before action. Each check covers a different kind of correctness." width="200" height="684" decoding="async"></a>
+<figcaption><strong>Five checks before taking an action.</strong> A result passes through completion, structure, business rule, evidence, and authorization checks before action. Each check covers a different kind of correctness.</figcaption>
+</figure>
+<p>For a credit recommendation, the checks might be:</p>
+<ul>
+<li><strong>Structure:</strong> Require <code>order_id</code>, <code>currency</code>, <code>amount_minor</code>, and <code>reason</code>.</li>
+<li><strong>Business rules:</strong> The amount must be nonnegative, use the order’s currency, and stay within the permitted credit amount.</li>
+<li><strong>Evidence:</strong> The order record must support the stated reason.</li>
+<li><strong>Authorization:</strong> The system must have permission to issue the credit.</li>
+</ul>
+<p><span id="worked-example"></span></p>
+<h2 id="example-valid-json-invalid-credit"><a class="header" href="#example-valid-json-invalid-credit">Example: Valid JSON, invalid credit</a></h2>
+<section class="worked-example" aria-labelledby="example-9-title">
+<p class="example-label">Worked example</p>
+
+<h3 id="example-9-title">Catch a credit that exceeds the order total</h3>
+
+<p><strong>Situation:</strong> Claude returns a correctly structured credit recommendation. Its <code>amount_minor</code> is <code>9000</code>, but the order total is <code>6000</code> minor units.</p>
+<ol>
+<li><strong>The schema check passes.</strong> The schema permits any nonnegative integer, so <code>9000</code> is valid under that rule.</li>
+<li><strong>The business check fails.</strong> The proposed credit exceeds the permitted amount for this order.</li>
+<li><strong>The application explains the failure.</strong> A corrective request supplies the order total, the failed recommendation, and the specific rule that was violated.</li>
+</ol>
+<p><strong>Outcome:</strong> The application rejects the recommendation before issuing a credit. A tighter schema can help with fixed bounds, but a limit that depends on the current order still needs trusted application state.</p>
+<p class="example-takeaway"><strong>Takeaway:</strong> Schema validity tells you that a value has the expected form. Business validation tells you whether that value is allowed here.</p>
+
+</section>
+<p>Keep repair attempts bounded. Explain the specific validation error instead of asking the model to “try harder.” If evidence is missing or policy is ambiguous, return an explicit review state rather than repeatedly demanding a confident answer.</p>
+<p><span id="model-uncertainty-in-the-schema"></span></p>
+<h2 id="represent-uncertainty-in-the-schema"><a class="header" href="#represent-uncertainty-in-the-schema">Represent uncertainty in the schema</a></h2>
+<p>A required field can encourage the model to invent a value when the input does not contain it. When the task permits uncertainty, provide an explicit <code>unknown</code> or <code>needs_review</code> state.</p>
+<p>Keep these cases distinct:</p>
+<ul>
+<li>Zero and a missing value.</li>
+<li>An empty list and a search that failed.</li>
+<li>No qualifying records and no access to the records.</li>
+</ul>
+<p>For document extraction, evidence references can make individual fields easier to audit. Record the source location alongside the extracted value when useful. Check current compatibility documentation before combining output modes and citation features; do not assume every combination is supported.</p>
+<p><strong>Optional</strong> and <strong>nullable</strong> mean different things:</p>
+<ul>
+<li>An optional property may be absent from the object.</li>
+<li>A nullable property may be present with <code>null</code> as its value.</li>
+</ul>
+<p>Decide whether each property needs either or both, using the supported schema dialect. For categories, an <code>enum</code> can include <code>unclear</code>, or <code>other</code> with a detail field. This gives unusual inputs somewhere accurate to go instead of forcing them into a known category. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=17">Exam guide, objective 4.3</a></p>
+<h2 id="example-preserve-a-disagreement-in-an-invoice"><a class="header" href="#example-preserve-a-disagreement-in-an-invoice">Example: Preserve a disagreement in an invoice</a></h2>
+<section class="worked-example" aria-labelledby="example-9-invoice-title">
+<p class="example-label">Worked example</p>
+
+<h3 id="example-9-invoice-title">Keep the stated total separate from the calculated total</h3>
+
+<p><strong>Situation:</strong> An invoice extraction workflow needs to check whether the total printed on the invoice agrees with a calculation performed by trusted code.</p>
+<ol>
+<li>Store the printed value as <code>stated_total</code>.</li>
+<li>Keep the calculated total separate.</li>
+<li>Compare the two values and record <code>conflict_detected</code> when appropriate.</li>
+<li>If requesting a correction, provide the original source, the failed extraction, and the specific validation error.</li>
+</ol>
+<p><strong>Missing-source case:</strong> If a required fact appears only in an unavailable attachment, retrieve that attachment when authorized or report the gap. Repeating the extraction cannot recover information the model never received.</p>
+<p class="example-takeaway"><strong>Takeaway:</strong> Preserve conflicting values and missing evidence instead of forcing them into an apparently complete result.</p>
+
+</section>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>
-<li>Valid syntax and schema are necessary for many pipelines, but not sufficient.</li>
-<li>Use deterministic checks for business invariants.</li>
-<li>Provide explicit uncertainty states and bounded repair loops.</li>
+<li>Valid syntax and a matching schema do not establish truth or eligibility.</li>
+<li>Use deterministic checks for business rules that must always hold.</li>
+<li>Provide explicit uncertainty states and limit repair attempts.</li>
 </ul>
 <h2 id="recall-questions"><a class="header" href="#recall-questions">Recall questions</a></h2>
 <ol>

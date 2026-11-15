@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/reading-1d51f336.css">
+        <link rel="stylesheet" href="theme/reading-43c4cf41.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-88eb9741.js";
+            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -180,33 +180,96 @@
                     <main>
                         <h1 id="7-make-coding-workflows-repeatable"><a class="header" href="#7-make-coding-workflows-repeatable">7 Make coding workflows repeatable</a></h1>
 <h2 id="the-decision"><a class="header" href="#the-decision">The decision</a></h2>
-<p>Separate discovery, planning, implementation, and verification. Use reusable procedures without turning them into hidden permission grants.</p>
-<p><a href="https://code.claude.com/docs/en/skills">Claude Code skills</a> package repeatable guidance in SKILL.md and can include supporting files. Current documentation integrates custom slash commands with skills; older .claude/commands files remain supported. Skills can be invoked by name and, when configured, selected by Claude. Their body loads when used rather than always occupying project context.</p>
-<p><a href="https://code.claude.com/docs/en/permissions">Permission modes and tool rules</a> govern execution. Plan mode supports analysis before implementation, but the exact behavior of tools, hooks, and mode transitions should be checked in current documentation. Do not treat “planning” as a universal guarantee that every possible external side effect is impossible.</p>
-<h2 id="worked-example"><a class="header" href="#worked-example">Worked example</a></h2>
-<p>A repository assistant receives “modernize authentication.” That request is too broad to implement confidently. First inspect the current interfaces, tests, callers, and deployment constraints. Produce a plan that identifies compatibility risks and verification steps. Then make a bounded change, inspect the diff, run tests, and explain what remains unverified.</p>
-<p>A small, well-understood change can go directly to execution: for example, adding one missing date check to a single function with a clear failing test. Planning is useful when it reduces real ambiguity or architectural risk, not as a ritual that must delay every edit. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=14">Exam guide, objective 3.4</a></p>
-<p>A useful refactoring skill might require reading repository guidance, identifying behavior to preserve, adding a regression test, implementing a minimal change, and reporting test outcomes. The skill should not silently authorize deployment, broad dependency upgrades, or changes outside the agreed goal.</p>
-<h2 id="skill-frontmatter-and-iterative-work"><a class="header" href="#skill-frontmatter-and-iterative-work">Skill frontmatter and iterative work</a></h2>
-<p>Recognize project commands under .claude/commands and personal commands under ~/.claude/commands. A project skill lives under <code>.claude/skills/&lt;name&gt;/SKILL.md</code>; a personal variant can use a different name under ~/.claude/skills. The guide highlights context: fork for isolated execution, allowed-tools for tool configuration, and argument-hint for parameter guidance. An argument hint is a usability aid, not validation of required arguments. For a skill that users should trigger manually, set disable-model-invocation: true in its SKILL.md frontmatter and invoke it with /skill-name. Do not confuse this with user-invocable: false, which prevents direct user invocation rather than automatic model invocation. Current skill allowed-tools semantics concern tool approval; use actual tool restrictions and runtime policy when exclusivity is required. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=13">Exam guide, objective 3.2</a>; <a href="https://code.claude.com/docs/en/skills">skill documentation</a></p>
-<p>When prose requirements are misunderstood, provide a few concrete input and expected-output pairs. For an unfamiliar design, ask focused questions before implementation to expose hidden requirements. Use failing tests as feedback, including null values and boundary cases. Present interacting defects together so a fix can account for their shared cause; address independent defects in focused iterations when that makes verification clearer. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=14">Exam guide, objective 3.5</a></p>
+<p>Separate discovery, planning, implementation, and verification. Make useful procedures reusable, but keep permission to act separate from instructions about how to do the work.</p>
+<p><a href="https://code.claude.com/docs/en/skills">Claude Code skills</a> package reusable guidance in a <code>SKILL.md</code> file. A skill can also include supporting files. Its instructions load when the skill is used, rather than taking up project context all the time.</p>
+<p>The current documentation combines custom slash commands with skills. Older files in <code>.claude/commands</code> remain supported. Users can invoke skills by name. Claude can also select a skill when its configuration allows this.</p>
+<p><a href="https://code.claude.com/docs/en/permissions">Permission modes and tool rules</a> control execution. Plan mode supports analysis before implementation. Check the current documentation for the behavior of specific tools, hooks, and mode transitions. The word “planning” alone does not guarantee that every possible external side effect is blocked.</p>
+<p><span id="worked-example"></span></p>
+<h2 id="example-plan-an-authentication-change"><a class="header" href="#example-plan-an-authentication-change">Example: Plan an authentication change</a></h2>
+<section class="worked-example" aria-labelledby="example-7-title">
+<p class="example-label">Worked example</p>
+
+<h3 id="example-7-title">Turn a broad request into a bounded change</h3>
+
+<p><strong>Situation:</strong> A repository assistant receives the request “modernize authentication.” The request does not say which behavior should change or which compatibility requirements must remain.</p>
+<ol>
+<li><strong>Inspect the current system.</strong> Read the interfaces, tests, callers, and deployment constraints.</li>
+<li><strong>Write a plan.</strong> Identify compatibility risks, the proposed scope, and the checks that will show whether the change works.</li>
+<li><strong>Implement the agreed change.</strong> Keep it within that scope.</li>
+<li><strong>Verify the result.</strong> Inspect the diff, run tests, and report anything that remains unverified.</li>
+</ol>
+<p><strong>Outcome:</strong> The assistant can explain both what changed and the evidence supporting the change.</p>
+<p class="example-takeaway"><strong>Takeaway:</strong> Use planning to resolve ambiguity before a broad change. Use verification to check the result afterward.</p>
+
+</section>
+<p>The workflow below shows the distinct jobs of each phase. A plan defines the intended change; verification checks the change that was actually made.</p>
+<figure class="concept-diagram">
+<a class="diagram-image-link" href="diagrams/7-make-coding-workflows-repeatable-1.svg" aria-label="Open full-size diagram: Four phases of a coding change"><img src="diagrams/7-make-coding-workflows-repeatable-1.svg" alt="Discovery identifies existing behavior and constraints. Planning defines a bounded change and checks. Implementation makes the change. Verification examines the diff and test results." width="200" height="430" decoding="async"></a>
+<figcaption><strong>Four phases of a coding change.</strong> Discovery identifies existing behavior and constraints. Planning defines a bounded change and checks. Implementation makes the change. Verification examines the diff and test results.</figcaption>
+</figure>
+<p>Not every edit needs a separate planning phase. A small, well-understood change can go straight to implementation. Adding one missing date check to a single function with a clear failing test is one example. Plan when doing so reduces ambiguity or architectural risk. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=14">Exam guide, objective 3.4</a></p>
+<p>A reusable refactoring skill could tell the assistant to:</p>
+<ul>
+<li>Read the repository’s guidance.</li>
+<li>Identify the behavior that must stay the same.</li>
+<li>Add a regression test.</li>
+<li>Make the smallest suitable change.</li>
+<li>Report the test results.</li>
+</ul>
+<p>Those instructions do not silently authorize deployment, broad dependency upgrades, or work outside the agreed goal.</p>
+<p><span id="skill-configuration-details"></span></p>
+<p><span id="skill-frontmatter-and-iterative-work"></span></p>
+<h2 id="skill-configuration"><a class="header" href="#skill-configuration">Skill configuration</a></h2>
+<p>Know where commands and skills live:</p>
+<ul>
+<li>Project commands: <code>.claude/commands</code>.</li>
+<li>Personal commands: <code>~/.claude/commands</code>.</li>
+<li>Project skills: <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.</li>
+<li>Personal skills: <code>~/.claude/skills</code>. A personal variant can use a different name.</li>
+</ul>
+<p>The guide highlights several fields in <code>SKILL.md</code> frontmatter:</p>
+<ul>
+<li><code>context: fork</code> requests isolated execution.</li>
+<li><code>allowed-tools</code> configures tool approval. Do not treat it as a guarantee that all other tools are unavailable. Use actual tool restrictions and runtime policy when you need that guarantee.</li>
+<li><code>argument-hint</code> tells users what arguments to supply. It does not validate required arguments.</li>
+<li><code>disable-model-invocation: true</code> makes a skill manual-only. The user invokes it with <code>/skill-name</code>.</li>
+<li><code>user-invocable: false</code> prevents direct user invocation. It does <strong>not</strong> mean the same thing as disabling automatic model invocation.</li>
+</ul>
+<p>Keep those last two fields distinct: one stops Claude from selecting the skill automatically; the other stops the user from invoking it directly. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=13">Exam guide, objective 3.2</a>; <a href="https://code.claude.com/docs/en/skills">skill documentation</a></p>
+<h2 id="make-each-iteration-informative"><a class="header" href="#make-each-iteration-informative">Make each iteration informative</a></h2>
+<p>If the assistant misunderstands a prose requirement, show a few inputs and their expected outputs. For an unfamiliar design, ask focused questions before implementation to uncover missing requirements.</p>
+<p>Use failing tests as concrete feedback. Include null values and boundary cases. Present related defects together when they may share a cause. Work through independent defects in separate iterations when that makes each fix easier to verify. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=14">Exam guide, objective 3.5</a></p>
 <h2 id="hooks-and-enforcement"><a class="header" href="#hooks-and-enforcement">Hooks and enforcement</a></h2>
-<p><a href="https://code.claude.com/docs/en/hooks">Hooks run at lifecycle events</a>. PreToolUse is relevant when an operation must be checked before it happens; PostToolUse is useful for reactions after a completed tool action. A post-action check cannot prevent an action already performed. Hook capabilities and blocking behavior vary by event and handler type, so test the actual configuration.</p>
-<p>For example, run a deterministic path-policy check before a write to a protected directory. A natural-language reminder may improve behavior but is not the same control. For a hook failure, choose intentional fail-open or fail-closed behavior based on the risk and supported mechanism rather than accidentally allowing execution.</p>
-<p>PostToolUse-style result handling can also normalize data before the model reasons over it. For example, convert one system’s epoch timestamp and another’s ISO date into a consistently labeled representation, preserving timezone and original meaning. Map numeric statuses to documented labels. Never normalize away a distinction that affects the decision, such as pending versus confirmed. The exam guide teaches this interception pattern; verify what the selected hook event can actually return in the current SDK. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=7">Exam guide, objective 1.5</a></p>
+<p><a href="https://code.claude.com/docs/en/hooks">Hooks run at lifecycle events</a>. The timing determines what a check can accomplish:</p>
+<ul>
+<li>Use <code>PreToolUse</code> when an operation needs checking <strong>before</strong> it happens.</li>
+<li>Use <code>PostToolUse</code> for a response <strong>after</strong> a completed tool action.</li>
+</ul>
+<p>A check after an action cannot prevent that action. Hook capabilities and blocking behavior also depend on the event and handler type. Test the configuration you actually use.</p>
+<p>For a protected directory, a deterministic path-policy check before a write can enforce the boundary. A natural-language reminder is a weaker control. Decide deliberately what should happen if the hook itself fails. A fail-open design allows the operation to continue; a fail-closed design blocks it. Choose based on the risk and the mechanisms the hook supports.</p>
+<p>Result handling in the style of <code>PostToolUse</code> can also normalize data before the model uses it. It might convert epoch timestamps and ISO dates into a consistent representation, while preserving timezones and meaning. It might map numeric statuses to documented labels.</p>
+<p>Preserve distinctions that affect the decision. “Pending” and “confirmed” must not become the same status. The exam guide teaches this interception pattern, but check what the chosen hook event can return in the current SDK. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=7">Exam guide, objective 1.5</a></p>
 <h2 id="automation-and-ci"><a class="header" href="#automation-and-ci">Automation and CI</a></h2>
-<p>Claude Code supports <a href="https://code.claude.com/docs/en/headless">non-interactive execution</a> with claude -p and <a href="https://code.claude.com/docs/en/cli-reference">machine-readable output options</a>. Use explicit permissions and stable configuration for unattended runs. Treat exit status, structured results, tests, and produced artifacts as separate evidence; a successful process does not prove a correct code change.</p>
-<p>The guide identifies –output-format json and –json-schema for structured CI findings. Supply repository standards and existing tests so the assistant avoids duplicating covered cases. On a rerun, include previous findings and request only new or still-unresolved issues, preventing repeated comments on each commit. Keep publication of comments as a separately authorized workflow step. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=15">Exam guide, objective 3.6</a></p>
-<p>An untrusted pull request can contain instructions in code or documentation. A CI review assistant should not have unnecessary deployment secrets or unrestricted write access. Run conventional tests independently of the model’s assessment.</p>
+<p>Claude Code supports <a href="https://code.claude.com/docs/en/headless">non-interactive execution</a> with <code>claude -p</code> and <a href="https://code.claude.com/docs/en/cli-reference">machine-readable output options</a>. For unattended runs, use explicit permissions and stable configuration.</p>
+<p>Check several forms of evidence separately:</p>
+<ul>
+<li><strong>Exit status:</strong> Did the process report success?</li>
+<li><strong>Structured results:</strong> What did the assistant report?</li>
+<li><strong>Tests:</strong> Did the expected behavior pass independent checks?</li>
+<li><strong>Artifacts:</strong> What code or other output did the run produce?</li>
+</ul>
+<p>A successful process does not prove that its code change is correct.</p>
+<p>The guide identifies <code>--output-format json</code> and <code>--json-schema</code> for structured CI findings. Supply repository standards and existing tests so the assistant does not duplicate cases already covered. On a rerun, include earlier findings and ask for only new or unresolved issues. This avoids repeating the same comments on every commit. Publishing comments remains a separately authorized step. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=15">Exam guide, objective 3.6</a></p>
+<p>Treat pull request content as untrusted. Instructions can appear in code or documentation. A CI review assistant should not have unnecessary deployment secrets or unrestricted write access. Run conventional tests independently of the model’s assessment.</p>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>
 <li>Plan before broad changes; verify after implementation.</li>
-<li>Skills encode procedures; hooks and permissions serve different roles.</li>
-<li>CI requires restricted access, structured results, and independent checks.</li>
+<li>Skills describe procedures. Hooks and permissions provide different controls.</li>
+<li>CI needs restricted access, structured results, and independent checks.</li>
 </ul>
 <h2 id="recall-questions"><a class="header" href="#recall-questions">Recall questions</a></h2>
 <ol>
-<li>When is a skill more suitable than expanding CLAUDE.md?</li>
+<li>When is a skill more suitable than expanding <code>CLAUDE.md</code>?</li>
 <li>Which hook phase is relevant to preventing an unsafe tool action?</li>
 <li>Why is a zero exit code insufficient evidence that a code change is correct?</li>
 </ol>

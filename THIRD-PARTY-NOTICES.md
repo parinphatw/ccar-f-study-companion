@@ -10,3 +10,9 @@ Generated assets retain upstream license notices. Font licenses are shipped in d
 - Highlight.js 10.1.1: BSD-3-Clause; Ivan Sagalaev and contributors.
 
 Product documentation and official objective terminology are attributed in the book's Sources chapter. Anthropic's official exam PDF is linked only. Vkorost's Foundations and Professional guides were consulted as supplementary references, not copied; their prose is CC BY-NC-SA 4.0. The Foundations repository's code is MIT. No license is granted here for those third-party works.
+
+## Visuals added in November 2026
+
+- **MCP overview image:** `src/images/mcp-simple-diagram.png`, reproduced unchanged from the official Model Context Protocol documentation at commit `0175d20f8b2c49e0402c37c37ed39ae2be47277e`. Copyright Model Context Protocol contributors. Source: https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/images/mcp-simple-diagram.png. The repository explicitly licenses documentation (excluding specifications) under Creative Commons Attribution 4.0 International. License: https://creativecommons.org/licenses/by/4.0/. The pinned upstream license is retained in `third-party/mcp-documentation-LICENSE`. This documentation image is not from the separately licensed specification directory. Attribution is also displayed immediately below the image in Chapter 5.
+- **Original concept diagrams:** Authored for this companion and rendered to SVG with Mermaid.js 13.0.0-alpha.3 (MIT). The Mermaid license is in `third-party/mermaid-LICENSE`. The renderer is a development dependency only; the reader loads local SVG images, not a remote script or rendering service. Mermaid source remains in the chapter Markdown and is checked against `src/diagrams/manifest.json` at build time.
+- No general Anthropic marketing or research-article images have been copied. Public visibility alone was not treated as permission to redistribute those images.

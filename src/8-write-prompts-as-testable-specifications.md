@@ -2,39 +2,91 @@
 
 ## The decision
 
-Specify what a good answer must do, which evidence it may use, and how it should respond when the evidence is insufficient.
+Define what a good answer must do. State which evidence it may use and what it should do when that evidence is missing.
 
-Anthropic recommends defining success criteria and evaluations before [prompt optimization](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview). Clarity, representative examples, explicit output requirements, and clear separation of instructions from supplied material are useful techniques. [Model-specific prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) can change; do not assume a technique that helped an older model is always necessary for a newer one.
+Anthropic recommends defining success criteria and evaluations before [prompt optimization](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview). Start with clear instructions, representative examples, and explicit output requirements. Keep instructions separate from the material the model must analyze.
+
+[Model-specific prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) can change. A technique that helped an older model may not be necessary for a newer one.
 
 ## Build a practical prompt
 
-For Northstar's reply writer, state the task: draft a concise explanation for the customer using the supplied order and policy records. State constraints: do not invent delivery dates, do not claim an action was taken without a receipt, and identify missing information. State output: a customer-facing draft plus an internal list of unresolved facts. Supply representative examples, including an ambiguous case, rather than only easy successes.
+For Northstar's reply writer, specify four things:
 
-Delimiters or labeled sections can separate policy, evidence, and request. Their value is clarity, not magical protection. Retrieved text remains untrusted even inside XML tags. Enforce consequential boundaries in code.
+1. **Task:** Draft a concise explanation for the customer using the supplied order and policy records.
+2. **Constraints:** Do not invent delivery dates. Do not claim that an action happened without a receipt. Identify missing information.
+3. **Output:** Return a customer-facing draft and an internal list of unresolved facts.
+4. **Examples:** Include representative cases, including an ambiguous one. Easy successes alone do not show how to handle uncertainty.
 
-## Worked example
+Use delimiters or labeled sections to distinguish policy, evidence, and the user's request. These help the model read the prompt, but they do not create a security boundary. Retrieved text remains untrusted even inside XML tags. Enforce consequential boundaries in code.
 
-The prompt “Be helpful and resolve the issue” encourages assumptions about what counts as resolution. Replace it with an explicit contract: explain the observed status, mention only a supported delivery estimate, and ask one necessary question if the order cannot be identified. The improvement is not greater verbosity. It is a clearer decision rule.
+<span id="worked-example"></span>
 
-If outputs remain wrong, diagnose the source. Did retrieval omit the relevant policy? Are the examples inconsistent? Is the schema missing an unknown state? Is the model being asked to infer a fact that does not exist? A prompt cannot manufacture authoritative evidence.
+## Example: Replace “be helpful” with a decision rule
+
+<section class="worked-example" aria-labelledby="example-8-title">
+
+<p class="example-label">Worked example</p>
+
+<h3 id="example-8-title">Tell the reply writer what resolution means</h3>
+
+**Situation:** Northstar's support prompt says, “Be helpful and resolve the issue.” The assistant must guess what counts as a resolution.
+
+**Clearer instruction:**
+
+> Explain the order status shown in the supplied records. Include a delivery estimate only if those records support it. If you cannot identify the order, ask one necessary question to identify it.
+
+**Why this helps:** Each requirement can be checked. A reviewer can compare the reported status and estimate with the records, then check whether a missing order led to a useful question.
+
+**If the answer is still wrong, check the inputs:**
+
+- Did retrieval omit the relevant policy?
+- Do the examples contradict one another?
+- Does the schema need an explicit unknown state?
+- Does the requested fact exist in the available evidence?
+
+<p class="example-takeaway"><strong>Takeaway:</strong> A clear prompt defines a decision rule. It cannot supply authoritative evidence that the application never retrieved.</p>
+
+</section>
 
 ## Review criteria that reduce false positives
 
-“Be conservative” does not define a review policy. Instead, state which categories matter and what evidence qualifies. For a comment review, report a comment that contradicts observable code behavior; do not flag every imprecise stylistic phrase. Define severity using concrete impact. A potential crash on an ordinary input is different from a formatting preference.
+“Be conservative” does not tell a reviewer what to report. Define the categories that matter and the evidence required for each category.
 
-Track dismissed findings by category and detected_pattern. If one category produces many false alarms, temporarily suppress it while improving the rubric and examples. Otherwise it can erode trust in accurate findings elsewhere. A threshold based only on the model saying it is confident is not a substitute for categorical criteria. [Exam guide, objectives 4.1 and 4.4](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=16)
+For a code-comment review, report a comment that contradicts observable code behavior. Do not flag every imprecise stylistic phrase. Define severity by concrete impact: a possible crash on an ordinary input is different from a formatting preference.
+
+Track dismissed findings by category and `detected_pattern`. If one category produces many false alarms, temporarily suppress it while improving the rubric and examples. Otherwise those false alarms can make people distrust accurate findings too.
+
+Do not replace clear review criteria with a threshold based only on the model's stated confidence. [Exam guide, objectives 4.1 and 4.4](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=16)
 
 ## Use examples deliberately
 
-Suppose tickets can be billing, shipping, or other. Include a ticket mentioning both a late shipment and a duplicate charge, and explain the tie-breaking rule the application actually wants. Otherwise the model must invent one. Keep development examples separate from held-out evaluation examples so that apparent improvement is not merely memorization of the test cases.
+Examples should teach decisions, not just output formatting. Include inputs that force the model to apply a rule.
 
-Ask for a concise decision and supporting evidence when appropriate. You do not need to demand private internal reasoning to verify an answer; observable citations, calculations, test results, and rule applications are better review artifacts.
+<section class="worked-example" aria-labelledby="example-8-categories-title">
+
+<p class="example-label">Worked example</p>
+
+<h3 id="example-8-categories-title">Show how to handle two matching categories</h3>
+
+**Situation:** Northstar classifies tickets as `billing`, `shipping`, or `other`. A ticket mentions both a late shipment and a duplicate charge.
+
+**What the example must show:** Explain which category the application wants in this situation and why. Supply the application's actual tie-breaking rule rather than expecting the model to invent one.
+
+**Outcome:** The example teaches how to choose when categories overlap, as well as how to format the answer.
+
+<p class="example-takeaway"><strong>Takeaway:</strong> Include realistic edge cases that reveal the rule a simple example would leave unstated.</p>
+
+</section>
+
+Keep development examples separate from held-out evaluation examples. Otherwise an apparent improvement may reflect familiarity with the test cases rather than better performance on new inputs.
+
+When appropriate, request a concise decision and its supporting evidence. Citations, calculations, test results, and applications of explicit rules give reviewers something observable to check. You do not need to request private internal reasoning.
 
 ## Chapter summary
 
 - Turn vague quality goals into observable requirements.
-- Include realistic edge cases and an explicit missing-evidence behavior.
-- Diagnose retrieval and application logic before treating every failure as a prompt problem.
+- Include realistic edge cases and an explicit response to missing evidence.
+- Check retrieval and application logic before treating every failure as a prompt problem.
 
 ## Recall questions
 

@@ -62,3 +62,36 @@ html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .sidebar .chapter .section { border-left-color: var(--quote-border); }
 .sidebar .on-this-page { border-inline-start: 2px solid var(--quote-border); margin-left: 10px; padding-left: 8px; }
 @media (min-width: 1440px) { .sidebar .on-this-page { display: none; } }
+
+/* Worked examples are visually separate from the lesson, in every theme. */
+:root { --example-bg: #edf3ed; --example-border: #6b866e; --example-label: #36543b; }
+.rust { --example-bg: #eee9d7; --example-border: #7b714f; --example-label: #554b30; }
+.coal, .navy, .ayu { --example-bg: #24352f; --example-border: #87ab92; --example-label: #b1d5b9; }
+.worked-example { margin: 26px 0 36px; padding: 25px 28px 22px; border: 1px solid var(--example-border); border-left: 5px solid var(--example-border); border-radius: 8px; background: var(--example-bg); }
+.content .worked-example .example-label { color: var(--example-label); font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px; }
+.content .worked-example h3 { margin: 0 0 18px; font-size: 22px; line-height: 1.35; }
+.content .worked-example > p:first-of-type + h3 + p { margin-top: 0; }
+.content .worked-example .example-takeaway { border-top: 1px solid var(--example-border); margin: 22px 0 0; padding: 16px 0 0; font-size: 16px; }
+.content .worked-example ol, .content .worked-example ul { padding-left: 1.4em; }
+.content .concept-diagram, .content .official-figure { margin: 30px 0; padding: 16px; border: 1px solid var(--table-border-color); border-radius: 8px; }
+.diagram-image-link { display: block; background: #fff; border-radius: 4px; padding: 12px; }
+.content .concept-diagram img, .content .official-figure img { display: block; max-width: 100%; height: auto; margin: auto; }
+.content .concept-diagram img { width: auto; }
+.content .official-figure img { width: 100%; }
+.content figcaption { margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--fg); }
+.content figcaption a { text-decoration: underline; }
+.content .study-lead { color: var(--icons); font-size: 19px; line-height: 1.5; max-width: 580px; }
+.content .coverage-objective { margin: 22px 0; padding-bottom: 15px; border-bottom: 1px solid var(--table-border-color); }
+.content .coverage-objective p { margin: 7px 0; }
+.content .coverage-objective .coverage-links { font-size: 14px; }
+@media (max-width: 700px) {
+  .worked-example { padding: 20px 18px; }
+  .content .concept-diagram, .content .official-figure { padding: 10px; }
+  .diagram-image-link { padding: 4px; }
+}
+@media print {
+  .worked-example { background: #f5f8f5 !important; color: #222 !important; border-color: #627964 !important; print-color-adjust: exact; }
+  .content .worked-example .example-label { color: #36543b !important; }
+  .concept-diagram, .official-figure { break-inside: avoid; }
+  .content .concept-diagram img { max-height: 175mm; }
+}

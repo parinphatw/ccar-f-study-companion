@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/reading-1d51f336.css">
+        <link rel="stylesheet" href="theme/reading-43c4cf41.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-88eb9741.js";
+            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -180,22 +180,63 @@
                     <main>
                         <h1 id="1-choose-the-smallest-useful-architecture"><a class="header" href="#1-choose-the-smallest-useful-architecture">1 Choose the smallest useful architecture</a></h1>
 <h2 id="the-decision"><a class="header" href="#the-decision">The decision</a></h2>
-<p>Decide who should choose the next step. A fixed business process usually belongs in application code. Open-ended investigation may need a model to choose tools and revise its approach. A single model call can be enough when all required evidence already fits in the request.</p>
-<p>Anthropic distinguishes <a href="https://www.anthropic.com/research/building-effective-agents">workflows with predefined paths from agents that dynamically direct their work</a>. It recommends starting simply and adding complexity when it produces a measured benefit. That is a design principle, not a claim that one pattern always wins.</p>
+<p>Start by asking: <strong>Who should choose the next step?</strong></p>
+<ul>
+<li>Use a <strong>single model call</strong> when the request already contains all the evidence needed for an answer.</li>
+<li>Use a <strong>workflow</strong> when the steps are known in advance. Application code controls their order.</li>
+<li>Use an <strong>agent</strong> when the next step depends on what the model discovers. The model chooses tools and adjusts its approach.</li>
+</ul>
+<p>Anthropic distinguishes <a href="https://www.anthropic.com/research/building-effective-agents">workflows with predefined paths from agents that dynamically direct their work</a>. Its advice is to start simply and add complexity when it produces a measured benefit. No one pattern is best for every task.</p>
 <h2 id="understand-the-alternatives"><a class="header" href="#understand-the-alternatives">Understand the alternatives</a></h2>
-<p>Consider three Northstar tasks. Categorizing a supplied support ticket into a known queue can be one model call with a constrained output. Checking order eligibility, calculating a refund, and requesting approval follows a workflow: each step has a known place and the calculation belongs in code. Investigating a vague report that several shipments disappeared may need an agent to search orders, compare warehouse events, and decide which hypothesis to test next.</p>
-<p>The distinction is control flow, not the number of prompts. A workflow may contain ten model calls and still have a fixed route. An agent might solve a request in two calls, but the next operation depended on evidence it discovered. Tools alone do not make a system an autonomous agent.</p>
-<p>A useful design review starts with four questions. Is the path known before execution? Are intermediate results easy to validate? What happens if the model chooses a wrong action? How much additional latency and cost can the task justify? These questions keep an impressive demonstration from becoming an unnecessarily complicated production system.</p>
-<h2 id="worked-example"><a class="header" href="#worked-example">Worked example</a></h2>
-<p>Northstar receives a request to explain a delayed order. The order API already returns a status, promised date, and carrier event. A workflow fetches that record, applies policy in code, and asks Claude to explain the result. A multi-agent discussion adds little because there is one authoritative record and no independent research problem.</p>
-<p>Now change the request: identify why delay complaints rose across three warehouses. Independent searches of incident reports, shipment metrics, and support tickets can be useful. A coordinator can compare these findings. The added agents have a purpose: they investigate different evidence, rather than vote on the same incomplete prompt.</p>
+<p>These three Northstar tasks need different designs:</p>
+<ol>
+<li><strong>Categorize a support ticket.</strong> The ticket is supplied, and the possible queues are known. One model call with a constrained output may be enough.</li>
+<li><strong>Process a refund request.</strong> Check order eligibility, calculate the refund, and request approval. The steps follow a known workflow, and code performs the calculation.</li>
+<li><strong>Investigate missing shipments.</strong> Search orders, compare warehouse events, and decide which explanation to test next. An agent may be useful because the investigation can change direction as evidence arrives.</li>
+</ol>
+<p>The diagram gives a starting point for choosing among these designs. Check the choice against the task’s risk, cost, and latency requirements.</p>
+<figure class="concept-diagram">
+<a class="diagram-image-link" href="diagrams/1-choose-the-smallest-useful-architecture-1.svg" aria-label="Open full-size diagram: Choose a starting architecture"><img src="diagrams/1-choose-the-smallest-useful-architecture-1.svg" alt="If one call can answer using the supplied evidence, start there. Otherwise use a workflow for known steps and an agent when evidence determines the next step." width="521" height="440" decoding="async"></a>
+<figcaption><strong>Choose a starting architecture.</strong> If one call can answer using the supplied evidence, start there. Otherwise use a workflow for known steps and an agent when evidence determines the next step.</figcaption>
+</figure>
+<p><strong>The key distinction is who controls the route, not how many prompts you use.</strong> A workflow with ten model calls can still follow a fixed route. An agent might finish in two calls, but choose its second action based on the first result. Giving a model tools does not, by itself, make the system an autonomous agent.</p>
+<p>Before adding complexity, ask:</p>
+<ul>
+<li>Is the path known before execution starts?</li>
+<li>Can we check intermediate results easily?</li>
+<li>What happens if the model chooses the wrong action?</li>
+<li>How much extra latency and cost is this task worth?</li>
+</ul>
+<p>These questions help you choose a production design rather than simply reproduce an impressive demonstration.</p>
+<p><span id="worked-example"></span></p>
+<h2 id="example-one-delayed-order-or-a-wider-investigation"><a class="header" href="#example-one-delayed-order-or-a-wider-investigation">Example: One delayed order or a wider investigation?</a></h2>
+<section class="worked-example" aria-labelledby="example-1-title">
+<p class="example-label">Worked example</p>
+
+<h3 id="example-1-title">Match the design to the evidence needed</h3>
+
+<p><strong>Situation:</strong> A Northstar customer asks why one order is late. The order API already provides its status, promised date, and latest carrier event.</p>
+<p><strong>Approach:</strong> A workflow fetches the order, applies policy in code, and asks Claude to explain the result. There is one authoritative record to interpret. A discussion among several agents would add little.</p>
+<p><strong>Now change the question:</strong> Why have delay complaints increased across three warehouses?</p>
+<p>This requires several kinds of evidence. Separate workers can examine incident reports, shipment metrics, and support tickets. A coordinator can then compare their findings.</p>
+<p><strong>Outcome:</strong> The first task stays a simple workflow. The second can benefit from multiple agents because each investigates different evidence.</p>
+<p class="example-takeaway"><strong>Takeaway:</strong> Add agents when they can do useful independent work, rather than asking several agents to judge the same incomplete information.</p>
+
+</section>
 <h2 id="practical-exercise"><a class="header" href="#practical-exercise">Practical exercise</a></h2>
-<p>Draw the steps for an invoice assistant. Mark each as deterministic calculation, model interpretation, external read, or consequential write. Replace every model-generated arithmetic operation with a tested calculation unless interpretation is genuinely needed. Put an explicit authorization check before any payment instruction is executed.</p>
+<p>Draw the steps for an invoice assistant. Label each step as one of the following:</p>
+<ul>
+<li>Deterministic calculation</li>
+<li>Model interpretation</li>
+<li>External read</li>
+<li>Consequential write</li>
+</ul>
+<p>Use tested code for arithmetic unless the step genuinely requires interpretation. Add an explicit authorization check before executing any payment instruction.</p>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>
-<li>Match the architecture to uncertainty in the work.</li>
-<li>More agents and more prompts create coordination costs as well as capabilities.</li>
-<li>Keep business rules, calculations, and authority checks outside model judgment when they must be dependable.</li>
+<li>Choose the architecture based on how predictable the work is.</li>
+<li>More agents and prompts add coordination costs as well as capabilities.</li>
+<li>Put dependable business rules, calculations, and authorization checks in code rather than leaving them to model judgment.</li>
 </ul>
 <h2 id="recall-questions"><a class="header" href="#recall-questions">Recall questions</a></h2>
 <ol>

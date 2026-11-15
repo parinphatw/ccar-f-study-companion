@@ -2,37 +2,116 @@
 
 ## The decision
 
-A model proposes a tool call; your runtime decides whether and how to execute it. Treat the loop as a state machine, not a conversation that happens to contain function names.
+**A model requests an action. Your runtime decides whether and how to execute it.** A tool call is a request, not proof that anything happened.
 
-For [client tools in the Messages API](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), Claude returns tool_use blocks and a tool_use stop reason. The application executes the requested operations and [returns tool_result blocks matched by tool_use_id](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls). Preserve the assistant content when extending the conversation. Tool results belong in the subsequent user message, with result blocks before ordinary text. A client-side failure can be reported using is_error. Server tools execute on Anthropic infrastructure instead.
+Build the execution loop around explicit states and results. Do not rely on the model's wording to decide whether an operation succeeded.
 
-## Reason about states
+## Follow the message structure
 
-A robust loop has at least five conceptual states: model response received, requested action validated, action executed or rejected, result recorded, and next model step requested. It also needs terminal states for a completed response, refusal, exhausted budget, cancellation, and unrecoverable failure. A truncated response is not the same as a completed answer.
+For [client tools in the Messages API](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), Claude returns `tool_use` blocks and a `tool_use` stop reason. The application executes the requested operations. It then [returns `tool_result` blocks matched by `tool_use_id`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).
 
-The runtime should validate tool names and arguments, enforce permission checks, and track the result of each operation. Do not let a sentence such as “the refund is complete” substitute for a successful refund receipt. Conversely, if the operation succeeded but the explanation step failed, do not execute the operation again merely to obtain a nicer final answer.
+When continuing the conversation:
 
-## Worked example
+1. Preserve the assistant's response content.
+2. Put the tool results in the subsequent user message.
+3. Match each result to its original call using `tool_use_id`.
+4. Place the result blocks before any ordinary text in that user message.
+5. Use `is_error` when reporting a client-side tool failure.
 
-Claude requests get_order with order_id N104. The application checks access, retrieves the record, and records the response with its call identifier. Claude then requests issue_credit. The runtime confirms eligibility and authorization, executes once using a stable idempotency key, and stores the credit receipt. Only then should a final answer state that credit was issued.
+Client tools run through the application. Server tools execute on Anthropic infrastructure instead.
 
-Suppose the credit service times out after submission. The outcome is uncertain. Query the operation status or reconcile using the idempotency key before retrying. Treating timeout as proof that nothing happened can create duplicate credits.
+<span id="reason-about-states"></span>
 
-## Stop conditions are not interchangeable
+## Track each stage of execution
 
-For the blueprint's core loop, continue tool processing on stop_reason equal to tool_use and terminate a normal completed model turn on end_turn. Do not detect completion by searching the assistant's text for phrases such as “done,” and do not assume that any text block means the work is finished. An iteration ceiling is an operational safeguard, not the primary definition of successful completion. If that ceiling is reached, report an incomplete or escalated state. [Exam guide, objective 1.1](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=5)
+A robust loop tracks at least these five stages:
 
-## Pseudocode to remember
+1. Receive the model response.
+2. Validate the requested action.
+3. Execute or reject the action.
+4. Record the result.
+5. Request the next model step.
 
-Start with the authorized goal and a bounded budget. Request a model response. Preserve its content. If tools were requested, validate each call, enforce authorization, execute or return an informative error, append correlated results, and continue. If the response is final, verify completion evidence and stop. For other stop conditions, handle the specific condition rather than guessing from prose.
+The following diagram shows the normal client-tool cycle. Other stop conditions need their own handling.
 
-This is a conceptual outline, not a drop-in SDK implementation. Production code must also handle streaming, cancellation, API errors, model-specific content blocks, and persistence.
+```mermaid
+flowchart TD
+    accTitle: A client-tool execution loop
+    accDescr: The runtime requests a model response, checks its stop reason, validates and executes or rejects tool requests, records matching results, and continues. A normal completed turn exits the loop, while other conditions require separate handling.
+    A[Request a model response] --> B[Inspect the stop reason]
+    B -->|tool_use| C[Validate calls and check authorization]
+    C --> D[Execute or reject each action]
+    D --> E[Record results with matching call IDs]
+    E --> A
+    B -->|end_turn| F[Verify completion evidence and stop]
+    B -->|Other condition| G[Handle that condition explicitly]
+```
+
+Also define terminal states for completion, refusal, an exhausted budget, cancellation, and unrecoverable failure. A truncated response is not a completed answer.
+
+The runtime must check tool names, arguments, and permissions. It must also track what each operation actually did. The sentence “the refund is complete” cannot replace a successful refund receipt. If the refund succeeds but the final explanation fails, keep the receipt. Do not issue another refund just to produce a better final answer.
+
+<span id="worked-example"></span>
+
+## Example: Issue a credit without issuing it twice
+
+<section class="worked-example" aria-labelledby="example-2-title">
+
+<p class="example-label">Worked example</p>
+
+<h3 id="example-2-title">Use the operation record as evidence</h3>
+
+**Situation:** Claude requests `get_order` with `order_id` set to `N104`. After reviewing the result, it requests `issue_credit`.
+
+**Normal path:**
+
+1. The application checks access to the order and retrieves it.
+2. It records the order result with the matching call identifier.
+3. Before issuing credit, the runtime checks eligibility and authorization.
+4. It executes the credit operation once, using a stable idempotency key, and stores the receipt.
+5. The final answer can now state that the credit was issued.
+
+**What if the credit service times out?** The request may have succeeded even though no response arrived. Query the operation's status or reconcile it using the idempotency key before retrying.
+
+**Outcome:** A receipt supports a success claim. A timeout leaves the outcome uncertain until the runtime checks it.
+
+<p class="example-takeaway"><strong>Takeaway:</strong> Check an uncertain write before retrying. A timeout does not prove that nothing happened.</p>
+
+</section>
+
+<span id="stop-conditions-are-not-interchangeable"></span>
+
+## Distinguish the stop conditions
+
+For the exam blueprint's core loop:
+
+- Continue tool processing when `stop_reason` is `tool_use`.
+- End a normal completed model turn when `stop_reason` is `end_turn`.
+- Handle other stop conditions according to their meaning.
+
+Do not search the assistant's text for words such as “done.” A response can contain text and still require tool processing.
+
+An iteration ceiling limits how long the loop may run. It does not define success. If the ceiling is reached before the work finishes, report an incomplete or escalated state. [Exam guide, objective 1.1](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=5)
+
+<span id="pseudocode-to-remember"></span>
+
+## Loop outline to remember
+
+1. Start with an authorized goal and a bounded budget.
+2. Request a model response and preserve its content.
+3. If tools are requested, validate each call and enforce authorization.
+4. Execute each permitted call or return an informative error.
+5. Append results matched to their calls, then continue the loop.
+6. If the response is final, verify the evidence for any completion claim and stop.
+7. For any other stop condition, handle the specific condition rather than guessing from prose.
+
+This is a conceptual outline, not a drop-in SDK implementation. Production code also needs to handle streaming, cancellation, API errors, model-specific content blocks, and persistence.
 
 ## Chapter summary
 
-- A request to use a tool is not evidence of execution.
+- A tool request is not evidence that the tool ran.
 - Preserve call identifiers and the required message structure.
-- Bound the loop and distinguish failure from uncertain execution.
+- Bound the loop, and distinguish a known failure from an uncertain outcome.
 
 ## Recall questions
 

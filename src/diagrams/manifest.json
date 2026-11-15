@@ -1,0 +1,58 @@
+{
+  "4649e4f0b9b58fba4fbffd6a8cdf99096fa33feaeb3c8a031eccd84746039eb2": {
+    "file": "1-choose-the-smallest-useful-architecture-1.svg",
+    "title": "Choose a starting architecture",
+    "description": "If one call can answer using the supplied evidence, start there. Otherwise use a workflow for known steps and an agent when evidence determines the next step.",
+    "source": "1-choose-the-smallest-useful-architecture.md",
+    "mermaid": "13.0.0-alpha.3",
+    "svg_sha256": "ad0aec880d29f0936f2e07da8575ff914dc9be3462cf5508dd1ded13dd198081"
+  },
+  "21675bb7078ed1ed07a78127aef3b10ce7f661152389c44b66ccd8587715e62d": {
+    "file": "11-manage-context-and-preserve-evidence-1.svg",
+    "title": "Preserve evidence alongside a working summary",
+    "description": "Conversation and source records feed both a concise working summary and durable action and evidence records. The next decision uses both, rather than relying on the summary alone.",
+    "source": "11-manage-context-and-preserve-evidence.md",
+    "mermaid": "13.0.0-alpha.3",
+    "svg_sha256": "a726791ad82096c19d3ad41525d32e584ef388c6ba2b7ed0e53b3d180ca1ebbd"
+  },
+  "906cb7c26bf6cbecdd759eb00d7775582958d717155a9901c88c13d69737f332": {
+    "file": "12-recover-safely-and-escalate-usefully-1.svg",
+    "title": "Decide whether a failed call is safe to retry",
+    "description": "First check whether a write has an uncertain outcome. If so, reconcile the existing state. Otherwise, retry a temporary failure within limits, or correct the problem and seek a permitted next step.",
+    "source": "12-recover-safely-and-escalate-usefully.md",
+    "mermaid": "13.0.0-alpha.3",
+    "svg_sha256": "4cd40220f798a3175613e4d8ce36144fd50fb2eef8675e2d7a83296f7a135ab4"
+  },
+  "55a1215630ab5e6d02bf54572e79a606fcf6142065f0ffb7a4c3dd85e3c0a616": {
+    "file": "2-build-a-correct-tool-execution-loop-1.svg",
+    "title": "A client-tool execution loop",
+    "description": "The runtime requests a model response, checks its stop reason, validates and executes or rejects tool requests, records matching results, and continues. A normal completed turn exits the loop, while other conditions require separate handling.",
+    "source": "2-build-a-correct-tool-execution-loop.md",
+    "mermaid": "13.0.0-alpha.3",
+    "svg_sha256": "c18711720d84e08fea9d8183c8eb9391f93a7d102ca3d108762f0c3d3802431d"
+  },
+  "3620676f47be65bd0016b3a8240c163eff2f79f8eb9e813d0216950d64a6287d": {
+    "file": "5-understand-mcp-and-integration-boundaries-1.svg",
+    "title": "MCP connection and service authorization",
+    "description": "An AI application host uses an MCP client to connect to an MCP server. The server exposes tools, resources, and prompts. For an integration backed by a service, that service still enforces its own access rules.",
+    "source": "5-understand-mcp-and-integration-boundaries.md",
+    "mermaid": "13.0.0-alpha.3",
+    "svg_sha256": "6bcb7cb6bedac61491123f73686121ae8b8bed609eb7044f159723e2a0457008"
+  },
+  "9e3317f9ae78df6ccf7c48cb3385e9368219d6c17273423b78ee1601759e48f5": {
+    "file": "7-make-coding-workflows-repeatable-1.svg",
+    "title": "Four phases of a coding change",
+    "description": "Discovery identifies existing behavior and constraints. Planning defines a bounded change and checks. Implementation makes the change. Verification examines the diff and test results.",
+    "source": "7-make-coding-workflows-repeatable.md",
+    "mermaid": "13.0.0-alpha.3",
+    "svg_sha256": "3e9cb3d28d739d6b6d464f91910adf04e53feda809356f80167af8a34bb83880"
+  },
+  "1b4be192d1b4465696ad9462364ee67c5769ca1f936febf20bab338729444cfe": {
+    "file": "9-validate-structure-and-meaning-separately-1.svg",
+    "title": "Five checks before taking an action",
+    "description": "A result passes through completion, structure, business rule, evidence, and authorization checks before action. Each check covers a different kind of correctness.",
+    "source": "9-validate-structure-and-meaning-separately.md",
+    "mermaid": "13.0.0-alpha.3",
+    "svg_sha256": "692aa85e5bdf695977fe74b4207882020f71cb3f474b506ebe99dc1d51503e4e"
+  }
+}

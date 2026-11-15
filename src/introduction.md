@@ -1,36 +1,65 @@
 # Claude Certified Architect Foundations Study Companion
 
-An original practical ebook for architecture reasoning and exam preparation
+<p class="study-lead">Learn the design choices behind reliable Claude applications, one clear explanation and worked example at a time.</p>
 
 November 2026
 
 > **Unofficial, independent study companion.** Not affiliated with, endorsed by, or certified by Anthropic. Claude and Anthropic names belong to their respective owners. This guide does not contain real exam questions or guarantee a passing result.
 
-Use the menu to browse chapters, the search icon to find a topic, and the theme menu for your preferred reading contrast. On phones, tap the menu button to open the chapter list.
+Use the chapter menu to browse, search to find a topic, and the theme menu to change the reading contrast. On a phone, tap the menu button to see the chapter list. Diagrams are stored with the book, so they do not need an external diagram service to load. Select a diagram to open a larger version.
 
 ## How to use this book
 
-This book helps you reason about Claude applications: who controls execution, how tools expose capabilities, where instructions belong, how outputs are checked, and how long-running work remains reliable. The goal is to explain a design choice and its trade-offs, not merely recognize a product feature.
+This book explains five practical questions:
 
-Read one short chapter, close it, and answer its recall questions aloud. Then solve the scenario before reading the answer section. Keep a mistake log with three columns: the requirement you missed, the tempting answer you chose, and the evidence that should have changed your decision. Revisit that log rather than repeatedly rereading familiar material.
+- Who decides what the application does next?
+- How does the model choose and use tools?
+- Where should instructions and settings live?
+- How do you check an answer before relying on it?
+- How does the application preserve evidence and recover from failure?
 
-The running example is Northstar Support, a fictional company building an assistant that researches customer orders, drafts support replies, and prepares narrowly authorized actions. A second example, a repository maintenance assistant, connects these principles to Claude Code. All scenarios and practice questions in this book are original teaching material, not recalled exam items.
+Each chapter explains a design choice, then shows it in a **worked example**. The green example cards separate the scenario from the lesson. Each card ends with a **takeaway**: the rule to apply in a new situation.
 
-This is an independent study companion, not an Anthropic publication or a guarantee of exam results. Product documentation changes. Use the [official certification guide](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf) to confirm the blueprint for your booked exam and current product documentation for implementation details. Foundations and Professional are different credentials; do not substitute the Professional blueprint for Foundations.
+Use this study cycle:
+
+1. Read one chapter and its worked example.
+2. Close the chapter and answer the recall questions aloud.
+3. Try the case exercises before opening the answer section.
+4. Record the requirement you missed, the answer that tempted you, and the evidence that should have changed your decision.
+5. Revisit those mistakes instead of only rereading material you already know.
+
+The main fictional example is **Northstar Support**, a company building an assistant to research customer orders, draft replies, and prepare actions within a user's authorization. A repository maintenance assistant provides examples for Claude Code. All scenarios and practice questions are original teaching material, not recalled exam items.
+
+Product documentation changes. Check the [official certification guide](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf) for the blueprint that applies to your booked exam. Use current product documentation when implementing a system. **Foundations and Professional are different credentials** with different blueprints.
 
 ## The verified exam blueprint
 
-The official guide referenced by this book is version 1.0, effective July 2026, exam code CCAR-F. It lists 60 items in 120 minutes, with four scenarios selected from six. Items may ask for one or multiple answers; follow the stated selection count. The passing score is scaled, so 720 on a 100 to 1,000 scale is not a claim that 72 percent correct always passes. Check current registration instructions for operational policies. [Exam guide, PDF pages 1 to 4](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=1)
+This book follows the official guide **version 1.0, effective July 2026**, for exam code **CCAR-F**. That version describes:
 
-The domain weights are Agentic Architecture and Orchestration 27 percent; Tool Design and MCP Integration 18 percent; Claude Code Configuration and Workflows 20 percent; Prompt Engineering and Structured Output 20 percent; Context Management and Reliability 15 percent. The coverage map at the end ties all 30 task statements to this book. Coverage means the objective is addressed; it does not promise that every exam variant is predictable.
+- **60 items in 120 minutes.**
+- **Four scenarios**, selected from six scenario areas.
+- Questions with either one answer or multiple answers. Follow each question's stated selection count.
+- A **scaled passing score of 720**, on a scale from 100 to 1,000. This does not mean that 72 percent correct always passes.
 
-The guide's six scenario areas are support resolution, coding with Claude Code, multi-agent research, developer productivity, CI review, and structured extraction. Practice transferring a principle between these contexts. For example, preserving evidence matters both when summarizing customer records and when synthesizing research findings.
+Check the current registration instructions for exam-day policies. [Exam guide, PDF pages 1 to 4](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=1)
+
+The guide gives these domain weights:
+
+- **27%:** Agentic Architecture and Orchestration.
+- **18%:** Tool Design and MCP Integration.
+- **20%:** Claude Code Configuration and Workflows.
+- **20%:** Prompt Engineering and Structured Output.
+- **15%:** Context Management and Reliability.
+
+The [coverage map](official-objective-coverage-map.md) connects all 30 task statements to chapters in this book. It shows where an objective is discussed, not a prediction of every question you may receive.
+
+The six scenario areas are support resolution, coding with Claude Code, multi-agent research, developer productivity, CI review, and structured extraction. Practice applying a principle in more than one setting. For example, preserving evidence matters when summarizing customer records and when combining research findings.
 
 ## Study route
 
-1. Learn execution and delegation in Chapters 1 through 3.
-2. Learn tool contracts and integrations in Chapters 4 and 5.
-3. Learn project configuration and coding workflows in Chapters 6 and 7.
-4. Learn prompting, output validation, and evaluation in Chapters 8 through 10.
-5. Learn context and operational reliability in Chapters 11 and 12.
-6. Complete the case exercises, explain every rejected option, and revisit the coverage checklist.
+1. Learn execution and delegation in [Chapters 1 through 3](1-choose-the-smallest-useful-architecture.md).
+2. Learn tool contracts and integrations in [Chapters 4 and 5](4-design-tools-the-model-can-select-correctly.md).
+3. Learn project configuration and coding workflows in [Chapters 6 and 7](6-put-instructions-and-settings-in-the-right-place.md).
+4. Learn prompting, output validation, and evaluation in [Chapters 8 through 10](8-write-prompts-as-testable-specifications.md).
+5. Learn context and recovery in [Chapters 11 and 12](11-manage-context-and-preserve-evidence.md).
+6. Complete the [case exercises](case-practice.md), explain why you rejected each alternative, and revisit the [review checklist](review-checklist.md).

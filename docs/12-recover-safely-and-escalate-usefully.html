@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/reading-1d51f336.css">
+        <link rel="stylesheet" href="theme/reading-43c4cf41.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-88eb9741.js";
+            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -180,23 +180,96 @@
                     <main>
                         <h1 id="12-recover-safely-and-escalate-usefully"><a class="header" href="#12-recover-safely-and-escalate-usefully">12 Recover safely and escalate usefully</a></h1>
 <h2 id="the-decision"><a class="header" href="#the-decision">The decision</a></h2>
-<p>Make failure explicit, recover only when it is safe, and give a human enough information to continue without repeating the investigation.</p>
+<p>Make failures visible. Recover when it is safe to do so. When human help is needed, provide enough information to continue without repeating the investigation.</p>
 <h2 id="classify-before-retrying"><a class="header" href="#classify-before-retrying">Classify before retrying</a></h2>
-<p>A transient connection failure may justify a bounded retry with backoff. Invalid arguments require correction. Missing access requires a permission decision or a permitted alternative. An uncertain write requires reconciliation. A business-rule rejection requires a different authorized outcome, not repeated attempts to bypass the rule.</p>
-<p>Set budgets for attempts, elapsed time, and work. An agent that keeps searching indefinitely is not more reliable than one that stops with a precise explanation. Repeatedly issuing the same failing call is usually evidence that the recovery policy needs a terminal condition.</p>
-<h2 id="worked-example"><a class="header" href="#worked-example">Worked example</a></h2>
-<p>Northstar’s order lookup succeeds, but the policy service is unavailable. The assistant can still report the observed shipment status and explain that it could not verify credit eligibility. It must not convert the missing policy response into a default approval. A partial answer is useful when it clearly separates confirmed facts from unavailable checks.</p>
-<p>Now suppose a worker says “all checks passed,” but one service actually returned an authentication error. The coordinator should reject that success label and preserve the failure. Error propagation across components is part of the design contract, not an optional detail in logs.</p>
+<p>Different failures need different responses:</p>
+<ul>
+<li><strong>Temporary connection failure:</strong> A bounded retry with backoff may help.</li>
+<li><strong>Invalid arguments:</strong> Correct the inputs before trying again.</li>
+<li><strong>Missing access:</strong> Get a permission decision or use a permitted alternative.</li>
+<li><strong>Uncertain write:</strong> Check what actually happened before deciding whether to retry.</li>
+<li><strong>Business-rule rejection:</strong> Find a different authorized outcome. Do not keep retrying to bypass the rule.</li>
+</ul>
+<p>The diagram shows two questions to answer before retrying. In particular, a missing response to a write does not tell you whether the write succeeded.</p>
+<figure class="concept-diagram">
+<a class="diagram-image-link" href="diagrams/12-recover-safely-and-escalate-usefully-1.svg" aria-label="Open full-size diagram: Decide whether a failed call is safe to retry"><img src="diagrams/12-recover-safely-and-escalate-usefully-1.svg" alt="First check whether a write has an uncertain outcome. If so, reconcile the existing state. Otherwise, retry a temporary failure within limits, or correct the problem and seek a permitted next step." width="524" height="715" decoding="async"></a>
+<figcaption><strong>Decide whether a failed call is safe to retry.</strong> First check whether a write has an uncertain outcome. If so, reconcile the existing state. Otherwise, retry a temporary failure within limits, or correct the problem and seek a permitted next step.</figcaption>
+</figure>
+<p>Set limits for attempts, elapsed time, and total work. Searching forever is not more reliable than stopping with a precise explanation. Repeated identical failures usually mean the recovery policy needs a stopping condition.</p>
+<p><span id="worked-example"></span></p>
+<h2 id="example-return-a-useful-partial-answer"><a class="header" href="#example-return-a-useful-partial-answer">Example: Return a useful partial answer</a></h2>
+<section class="worked-example" aria-labelledby="example-12-title">
+<p class="example-label">Worked example</p>
+
+<h3 id="example-12-title">Separate shipment facts from an unavailable policy check</h3>
+
+<p><strong>Situation:</strong> Northstar’s order lookup succeeds, but the policy service is unavailable.</p>
+<p><strong>What the assistant can report:</strong> The shipment status shown in the order record.</p>
+<p><strong>What remains unknown:</strong> Whether the customer qualifies for a credit under the policy.</p>
+<p><strong>Correct response:</strong> Explain the observed shipment status and say that credit eligibility could not be verified. Do not treat the missing policy response as approval.</p>
+<p><strong>Coordinator check:</strong> Suppose a worker reports “all checks passed,” although one service returned an authentication error. The coordinator should reject that success label and retain the failure. Components must pass failures onward accurately, rather than leaving them only in logs.</p>
+<p class="example-takeaway"><strong>Takeaway:</strong> A partial answer is useful when it clearly separates confirmed facts from checks that could not be completed.</p>
+
+</section>
 <h2 id="resolve-multiple-concerns-coherently"><a class="header" href="#resolve-multiple-concerns-coherently">Resolve multiple concerns coherently</a></h2>
-<p>If a customer reports a delayed shipment and a duplicate charge, split the concerns into separate investigations sharing the same verified customer and order facts. Independent reads can proceed in parallel. Keep dependencies and consequential actions gated, then synthesize one coherent response that accounts for both concerns. Track each concern separately so resolving the shipment question does not silently close the billing issue. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=7">Exam guide, objective 1.4</a></p>
-<h2 id="escalation-packet"><a class="header" href="#escalation-packet">Escalation packet</a></h2>
-<p>A useful handoff contains the user’s objective, verified identity or record, checks completed, evidence references, the exact unresolved issue, action state, and the smallest decision needed. For example: “Order N104 is delayed. Shipment status verified at 14:10 UTC. Credit policy could not be retrieved. No credit has been submitted. Please confirm eligibility under policy version X or restore policy-service access.”</p>
-<p>Avoid escalating everything. Escalation has a cost in user attention and time. Define triggers around ambiguity, authority, risk, and repeated failure. Make the routine path effective while ensuring exceptional cases remain visible.</p>
+<p>A customer may report both a delayed shipment and a duplicate charge. Treat these as separate concerns that share verified customer and order facts.</p>
+<ul>
+<li>Run independent read operations in parallel where appropriate.</li>
+<li>Wait for required dependencies and authorization before consequential actions.</li>
+<li>Track each concern separately. Resolving the shipment question must not silently close the billing issue.</li>
+<li>Combine the results into one coherent response that addresses both concerns.</li>
+</ul>
+<p><a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=7">Exam guide, objective 1.4</a></p>
+<p><span id="escalation-packet"></span></p>
+<h2 id="prepare-a-useful-handoff"><a class="header" href="#prepare-a-useful-handoff">Prepare a useful handoff</a></h2>
+<p>An escalation packet should contain:</p>
+<ul>
+<li>The user’s objective.</li>
+<li>The verified identity or record involved.</li>
+<li>Checks already completed and their evidence references.</li>
+<li>The exact unresolved issue.</li>
+<li>The state of any proposed or attempted action.</li>
+<li>The smallest decision needed to continue.</li>
+</ul>
+<section class="worked-example" aria-labelledby="example-12-handoff-title">
+<p class="example-label">Worked example</p>
+
+<h3 id="example-12-handoff-title">Make the next person's job clear</h3>
+
+<p><strong>Situation:</strong> The shipment check is complete, but the assistant cannot retrieve the credit policy.</p>
+<p><strong>Handoff:</strong></p>
+<blockquote>
+<p>Order N104 is delayed. Shipment status was verified at 14:10 UTC. The credit policy could not be retrieved. No credit has been submitted. Please confirm eligibility under policy version X or restore policy-service access.</p>
+</blockquote>
+<p><strong>Why this helps:</strong> The recipient knows what is verified, what failed, whether a credit was issued, and what decision or repair is needed.</p>
+<p class="example-takeaway"><strong>Takeaway:</strong> Escalate with evidence and a specific next step, not just a general request for help.</p>
+
+</section>
+<p>Escalation uses people’s time and attention. Define triggers around ambiguity, authority, risk, and repeated failure. Keep routine cases efficient while making exceptional cases visible.</p>
 <h2 id="honor-the-actual-escalation-trigger"><a class="header" href="#honor-the-actual-escalation-trigger">Honor the actual escalation trigger</a></h2>
-<p>An explicit request to speak to a human should be honored without forcing another investigation first. Frustration alone is different: acknowledge it and offer a useful resolution if the user has not requested a human. Escalate when policy is silent or contradictory, not merely when a request sounds complex. If several customer records match, ask for a discriminating identifier rather than selecting the most plausible person. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=20">Exam guide, objective 5.2</a></p>
-<p>For research, a failed source should produce a coverage gap annotation rather than a false empty result. Let workers attempt appropriate local recovery, then return the attempted query, failure type, partial evidence, and permitted alternatives. The coordinator can continue unaffected work without either suppressing the failure or abandoning the whole task.</p>
+<p>An explicit request to speak to a human should be honored without forcing another investigation first.</p>
+<p>Frustration alone is different. Acknowledge it and offer a useful resolution if the user has not requested a human. A complex-sounding request does not automatically need escalation, but a silent or contradictory policy does.</p>
+<p>If several customer records match, ask for an identifier that distinguishes them. Do not choose the person who seems most plausible. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=20">Exam guide, objective 5.2</a></p>
+<h2 id="preserve-failures-in-research-too"><a class="header" href="#preserve-failures-in-research-too">Preserve failures in research too</a></h2>
+<p>If a research source fails, mark the resulting gap in coverage. Do not report a failed search as though it successfully found no results.</p>
+<p>Let workers attempt appropriate local recovery. If the source remains unavailable, have them return:</p>
+<ul>
+<li>The query they attempted.</li>
+<li>The type of failure.</li>
+<li>Any partial evidence they obtained.</li>
+<li>Permitted alternatives.</li>
+</ul>
+<p>The coordinator can then continue unaffected work without hiding the failure or abandoning the entire task.</p>
 <h2 id="security-and-reliability-reinforce-each-other"><a class="header" href="#security-and-reliability-reinforce-each-other">Security and reliability reinforce each other</a></h2>
-<p>Least-privilege credentials reduce the consequences of a mistaken tool call. Idempotency reduces duplicate side effects. Logs with operation identifiers support reconciliation. Source references support review. Tests for adverse conditions expose failures before users encounter them. These controls are useful even if the model becomes more capable, because the surrounding system can still fail.</p>
+<p>Several controls help with both:</p>
+<ul>
+<li><strong>Least-privilege credentials</strong> limit the consequences of a mistaken tool call.</li>
+<li><strong>Idempotency</strong> reduces duplicate side effects.</li>
+<li><strong>Logs with operation identifiers</strong> help determine what actually happened.</li>
+<li><strong>Source references</strong> make review possible.</li>
+<li><strong>Tests for adverse conditions</strong> reveal failures before users encounter them.</li>
+</ul>
+<p>These controls remain useful as models improve. The surrounding system can still fail.</p>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>
 <li>Classify failures before deciding whether to retry.</li>

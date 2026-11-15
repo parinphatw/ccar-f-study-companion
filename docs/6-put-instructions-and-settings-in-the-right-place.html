@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/reading-1d51f336.css">
+        <link rel="stylesheet" href="theme/reading-43c4cf41.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-88eb9741.js";
+            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -180,23 +180,67 @@
                     <main>
                         <h1 id="6-put-instructions-and-settings-in-the-right-place"><a class="header" href="#6-put-instructions-and-settings-in-the-right-place">6 Put instructions and settings in the right place</a></h1>
 <h2 id="the-decision"><a class="header" href="#the-decision">The decision</a></h2>
-<p>Choose scope based on who should share an instruction or setting. Do not confuse natural-language guidance with an enforced security control.</p>
-<p><a href="https://code.claude.com/docs/en/memory">CLAUDE.md provides persistent project or personal context</a>. Rules can be organized in .claude/rules, including path-scoped instructions. Relevant instruction files are assembled as context; conflicting prose is not a reliable enforcement mechanism. Keep guidance concise and inspect what loads. Auto memory is distinct from instructions maintained by the team.</p>
-<p><a href="https://code.claude.com/docs/en/settings">Claude Code settings</a> use JSON configuration with user, shared project, project-local, and managed sources. Common paths include ~/.claude/settings.json, .claude/settings.json, and .claude/settings.local.json. The current precedence and merging rules belong to settings, not to an imagined universal “last file wins” rule for all instructions. Managed policy is the appropriate area for organization-enforced configuration.</p>
-<h2 id="worked-example"><a class="header" href="#worked-example">Worked example</a></h2>
-<p>A team wants every contributor to run the same tests before opening a pull request. Put the shared command and expectations in repository guidance. A developer’s preferred terminal appearance belongs in user settings. A temporary personal project override should remain local. A rule forbidding access to production credentials must be implemented through permissions and infrastructure controls, not merely a sentence in CLAUDE.md.</p>
-<p>In a monorepo, frontend formatting instructions should not accidentally govern database migrations. Put specialized guidance close to the relevant code or use appropriate path-scoped rules. Keep the root instructions focused on repository-wide facts and links to specialized material.</p>
-<h2 id="paths-and-syntax-worth-recognizing"><a class="header" href="#paths-and-syntax-worth-recognizing">Paths and syntax worth recognizing</a></h2>
-<p>User guidance commonly lives at ~/.claude/CLAUDE.md. Shared guidance can live in the repository’s CLAUDE.md or .claude/CLAUDE.md, with directory-specific files for local conventions. An @ reference can import another instruction file, helping keep standards modular. Use /memory to inspect relevant instruction sources rather than guessing why a teammate’s experience differs. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=12">Exam guide, objective 3.1</a></p>
-<p>A rule in .claude/rules can have YAML frontmatter with paths containing glob patterns. A pattern such as **/*.spec.ts can target tests throughout a repository, whereas a directory CLAUDE.md is a better match for conventions confined to one subtree. Keep scoped rules focused enough that unrelated tasks do not load irrelevant material. The exam guide describes path activation in editing terms; consult current docs for precise loading behavior in your version. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=13">Exam guide, objective 3.3</a></p>
-<h2 id="debug-instruction-problems"><a class="header" href="#debug-instruction-problems">Debug instruction problems</a></h2>
-<p>When a guideline is ignored, ask whether it loaded, whether another instruction contradicts it, whether the wording is actionable, and whether the task requires stronger enforcement. “Write good code” is not a testable instruction. “Run the unit suite for the changed package and report any failures” is much clearer.</p>
-<p>Do not put secrets in instruction files. They may be committed, loaded into model context, copied into logs, or shared with collaborators. Prefer references to approved secret-handling mechanisms rather than credentials themselves.</p>
+<p>Choose a scope based on who needs an instruction or setting. <strong>Natural-language guidance describes expectations. Security controls enforce limits.</strong></p>
+<h2 id="separate-instructions-from-settings"><a class="header" href="#separate-instructions-from-settings">Separate instructions from settings</a></h2>
+<p><a href="https://code.claude.com/docs/en/memory">CLAUDE.md provides persistent project or personal context</a>. Rules can also live in <code>.claude/rules</code>, including rules scoped to particular paths. Relevant instruction files become part of the model’s context.</p>
+<p>Keep that guidance concise and inspect which files load. Conflicting prose is not a dependable way to enforce a requirement. Auto memory is separate from instructions maintained by the team.</p>
+<p><a href="https://code.claude.com/docs/en/settings">Claude Code settings</a> are JSON configuration. They can come from user, shared-project, project-local, and managed sources. Common paths include:</p>
+<ul>
+<li><code>~/.claude/settings.json</code> for user settings</li>
+<li><code>.claude/settings.json</code> for shared project settings</li>
+<li><code>.claude/settings.local.json</code> for local project settings</li>
+</ul>
+<p>Settings have their own precedence and merging rules. Do not assume a universal “last file wins” rule applies to both settings and natural-language instructions. Use managed policy for organization-enforced configuration.</p>
+<p><span id="worked-example"></span></p>
+<h2 id="example-put-four-team-requirements-in-the-right-places"><a class="header" href="#example-put-four-team-requirements-in-the-right-places">Example: Put four team requirements in the right places</a></h2>
+<section class="worked-example" aria-labelledby="example-6-title">
+<p class="example-label">Worked example</p>
+
+<h3 id="example-6-title">Match each requirement to its scope and enforcement</h3>
+
+<p><strong>Situation:</strong> Northstar’s development team has four requirements. Each belongs in a different place.</p>
+<ol>
+<li><strong>Everyone must run the same tests before opening a pull request.</strong> Document the shared test command and expectations in repository guidance.</li>
+<li><strong>One developer prefers a different terminal appearance.</strong> Put that preference in user settings.</li>
+<li><strong>A developer needs a temporary override for this project.</strong> Keep the override local to that developer’s project configuration.</li>
+<li><strong>The assistant must not access production credentials.</strong> Enforce that restriction through permissions and infrastructure controls. A sentence in <code>CLAUDE.md</code> is not enough.</li>
+</ol>
+<p><strong>Monorepo detail:</strong> Frontend formatting rules should not govern database migrations. Put specialized guidance near the relevant code or use path-scoped rules. Keep root instructions focused on repository-wide facts and links to specialized material.</p>
+<p><strong>Outcome:</strong> Shared guidance reaches the team, personal preferences stay personal, and sensitive restrictions have enforceable controls.</p>
+<p class="example-takeaway"><strong>Takeaway:</strong> Choose scope for the intended audience, then choose enforcement strong enough for the requirement.</p>
+
+</section>
+<p><span id="paths-and-syntax-worth-recognizing"></span></p>
+<h2 id="recognize-instruction-paths-and-commands"><a class="header" href="#recognize-instruction-paths-and-commands">Recognize instruction paths and commands</a></h2>
+<p>Common locations and syntax include:</p>
+<ul>
+<li><strong>User guidance:</strong> <code>~/.claude/CLAUDE.md</code></li>
+<li><strong>Shared repository guidance:</strong> <code>CLAUDE.md</code> or <code>.claude/CLAUDE.md</code></li>
+<li><strong>Directory-specific guidance:</strong> A <code>CLAUDE.md</code> file for conventions in that part of the repository</li>
+<li><strong>Imports:</strong> An <code>@</code> reference to another instruction file</li>
+<li><strong>Inspection:</strong> <code>/memory</code> to inspect relevant instruction sources</li>
+</ul>
+<p>Imports help keep standards modular. Inspect the loaded sources rather than guessing why a teammate sees different behavior. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=12">Exam guide, objective 3.1</a></p>
+<h2 id="scope-rules-to-the-files-that-need-them"><a class="header" href="#scope-rules-to-the-files-that-need-them">Scope rules to the files that need them</a></h2>
+<p>A rule in <code>.claude/rules</code> can use YAML frontmatter with a <code>paths</code> field containing glob patterns. For example, <code>**/*.spec.ts</code> can target tests throughout a repository.</p>
+<p>Use a directory’s <code>CLAUDE.md</code> when the conventions apply only to that subtree. Keep scoped rules focused so unrelated tasks do not load unnecessary guidance.</p>
+<p>The exam guide describes path activation in terms of editing. Check the current documentation for the precise loading behavior in your version. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=13">Exam guide, objective 3.3</a></p>
+<p><span id="debug-instruction-problems"></span></p>
+<h2 id="debug-an-ignored-instruction"><a class="header" href="#debug-an-ignored-instruction">Debug an ignored instruction</a></h2>
+<p>Before adding more text, check:</p>
+<ol>
+<li>Did the relevant instruction load?</li>
+<li>Does another instruction contradict it?</li>
+<li>Does it describe an action clearly enough to follow?</li>
+<li>Does the requirement need stronger enforcement than prose?</li>
+</ol>
+<p>“Write good code” is hard to test. “Run the unit suite for the changed package and report any failures” gives the agent a concrete action and a reportable result.</p>
+<p>Do not put secrets in instruction files. The files may be committed, loaded into model context, copied into logs, or shared with collaborators. Refer to approved secret-handling mechanisms instead of including credentials.</p>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>
-<li>Shared knowledge belongs at shared scope; personal preferences belong at personal scope.</li>
-<li>Instruction text and configuration have different semantics.</li>
-<li>Enforce security-sensitive boundaries in permissions and the underlying environment.</li>
+<li>Put shared knowledge at shared scope and personal preferences at personal scope.</li>
+<li>Instruction text and settings follow different rules.</li>
+<li>Enforce security-sensitive limits through permissions and the underlying environment.</li>
 </ul>
 <h2 id="recall-questions"><a class="header" href="#recall-questions">Recall questions</a></h2>
 <ol>
