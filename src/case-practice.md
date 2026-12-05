@@ -1,6 +1,6 @@
 # Case practice
 
-These original questions test reasoning, not familiarity with recalled exam wording. Select the best answer under the stated constraints before reading the rationales.
+These original questions test reasoning, not familiarity with recalled exam wording. Select the best answer for Cases 1–12. For Cases 13–16, select exactly the stated number of answers. Work through the questions before reading the rationales.
 
 ## Case 1 A delayed credit
 
@@ -109,3 +109,59 @@ A. A simple workflow with deterministic rule evaluation and a bounded explanatio
 B. A large team of agents voting on the rule.
 C. An open-ended research agent with unlimited retries.
 D. A long conversation that reconstructs the rule from memory each time.
+
+## Case 13 Missing inspection tag
+
+A maintenance assistant can quote an inspection tag when shown a short excerpt. In some long packets it misses tags that an operator can see between routine entries. You must test whether position matters, and the operator needs to see which sections the assistant actually checked. **Select two.**
+
+A. Compare a short packet with an unrelated long packet from another depot.
+
+B. Move the same tagged entry through the same packet, holding the question and model settings fixed, and compare exact-tag recall.
+
+C. Record a section as clear whenever the final answer does not cite it.
+
+D. Track each section's review status and retain the exact tag and source anchor outside the chat summary.
+
+E. Select the finding with the highest self-reported confidence as proof of coverage.
+
+## Case 14 Migrating booking records
+
+A museum is importing room reservations. A reservation may have several setup windows. The extra staff requirement for each window may be `0`, “venue provides staff,” or listed in a supplement that the team has not received. The import must preserve those differences and allow staff to check each value. **Select three.**
+
+A. Represent the setup windows as a list, with a typed status and value for each window.
+
+B. Use `0` provisionally whenever a value is absent so the import can finish.
+
+C. Keep source text and location for supported values; record the unavailable supplement separately.
+
+D. Retry the unchanged reservation whenever the supplement is absent.
+
+E. After checking shape, validate extracted values and evidence against the reservation before accepting them.
+
+## Case 15 One fixture and one private integration
+
+A maintainer needs a personal connector only in a single repository, without sharing its configuration. A separate test fixture update must change one of two identical values in the same file; the other value is a control and must stay unchanged. **Select two.**
+
+A. Install the connector at `local` scope.
+
+B. Install the connector at `project` scope and give it your own credentials.
+
+C. Install the connector at `user` scope and only mention it in this repository's instructions.
+
+D. Read the file and target the fixture by including surrounding text that identifies it uniquely.
+
+E. Set `replace_all: true` on the repeated value and treat both changes as one logical edit.
+
+## Case 16 A batch finishes with an incomplete report
+
+An archive split a long report into three parts. The first and third results passed validation. The second part returned a temporary service error. An operator also re-imported the same results file by mistake. What should the recovery job do before publishing this report? **Select three.**
+
+A. Count three successful imports as evidence of three completed parts.
+
+B. Use the manifest and result IDs to keep one validated result per part; don't count the replay as new work.
+
+C. Confirm that the final merge covers all three planned source ranges for the same report revision.
+
+D. Mark the missing part as empty and publish because its response contained no rows.
+
+E. Retry the failed part under its existing logical ID with bounded attempts, and withhold publication if it still cannot be validated.

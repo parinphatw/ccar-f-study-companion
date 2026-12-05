@@ -56,7 +56,18 @@ For a code-comment review, report a comment that contradicts observable code beh
 
 Track dismissed findings by category and `detected_pattern`. If one category produces many false alarms, temporarily suppress it while improving the rubric and examples. Otherwise those false alarms can make people distrust accurate findings too.
 
-Do not replace clear review criteria with a threshold based only on the model's stated confidence. [Exam guide, objectives 4.1 and 4.4](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=16)
+Do not replace clear review criteria with a threshold based only on the model's stated confidence. [Exam guide, objective 4.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=16) and [Exam guide, objective 4.4](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=18)
+
+### Example: Distinguish a defect from a lookalike
+
+Northstar's reviewer checks whether exports labeled **complete** actually contain every requested row. It sees two branches that stop collecting after 100 rows:
+
+| Input and observed behavior | Expected review output |
+|---|---|
+| The request asks for 120 rows in a full CSV. The branch stops at 100 and labels the file complete. | **Report.** The advertised complete export silently drops 20 requested rows. Cite the exit condition and the completion flag. |
+| The request asks for a preview. The branch stops at 100, labels the output “preview of 120,” and offers the full export. | **Do not report under this rule.** The same cap is allowed for an explicitly partial preview. |
+
+Teach the reviewer to check the output contract before reporting the cap. Add a held-out lookalike with an omitted preview label to see whether the reviewer learned the rule rather than memorizing an example. [Exam guide, objectives 4.1 and 4.2](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=16).
 
 ## Use examples deliberately
 

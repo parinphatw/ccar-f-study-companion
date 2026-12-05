@@ -30,18 +30,18 @@ Use this study cycle:
 
 The main fictional example is **Northstar Support**, a company building an assistant to research customer orders, draft replies, and prepare actions within a user's authorization. A repository maintenance assistant provides examples for Claude Code. All scenarios and practice questions are original teaching material, not recalled exam items.
 
-Product documentation changes. Check the [official certification guide](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf) for the blueprint that applies to your booked exam. Use current product documentation when implementing a system. **Foundations and Professional are different credentials** with different blueprints.
+Product documentation and exam guides change. This edition links the [November 2026 official guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf); confirm which guide applies when you register. Use current product documentation when implementing a system. **Foundations and Professional are different credentials** with different blueprints.
 
 ## The verified exam blueprint
 
-This book follows the official guide **version 1.0, effective July 2026**, for exam code **CCAR-F**. That version describes:
+This book follows the official guide **version 1.1, effective November 2026**, for exam code **CCAR-F**. That version describes:
 
 - **60 items in 120 minutes.**
 - **Four scenarios**, selected from six scenario areas.
 - Questions with either one answer or multiple answers. Follow each question's stated selection count.
 - A **scaled passing score of 720**, on a scale from 100 to 1,000. This does not mean that 72 percent correct always passes.
 
-Check the current registration instructions for exam-day policies. [Exam guide, PDF pages 1 to 4](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=1)
+Check the current registration instructions for exam-day policies. [Exam guide, PDF pages 1 to 4](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=1)
 
 The guide gives these domain weights:
 

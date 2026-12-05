@@ -1,6 +1,6 @@
 # Official objective coverage map
 
-Use this map to find the chapter for each official task statement. The wording comes from the [July 2026 guide](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf). Page references are PDF page numbers, not inferred print labels. Read each objective’s detailed knowledge and skills in the official guide as well as the chapters listed here.
+Use this map to find the chapter for each official task statement. The wording comes from the [version 1.1 guide, effective November 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf). Page references are PDF page numbers, not inferred print labels. Read each objective’s detailed knowledge and skills in the official guide as well as the chapters listed here.
 
 
 ## Architecture and orchestration
@@ -11,7 +11,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="1-choose-the-smallest-useful-architecture.html">Chapter 1</a> · <a href="2-build-a-correct-tool-execution-loop.html">Chapter 2</a></p>
 
-[Official PDF page 5](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=5)
+[Official PDF page 5](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=5)
 
 </div>
 
@@ -21,7 +21,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="3-delegate-with-explicit-contracts.html">Chapter 3</a></p>
 
-[Official PDF page 5](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=5)
+[Official PDF page 5](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=5)
 
 </div>
 
@@ -31,7 +31,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="3-delegate-with-explicit-contracts.html">Chapter 3</a></p>
 
-[Official PDF page 6](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=6)
+[Official PDF page 6](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=6)
 
 </div>
 
@@ -41,7 +41,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="2-build-a-correct-tool-execution-loop.html">Chapter 2</a> · <a href="7-make-coding-workflows-repeatable.html">Chapter 7</a> · <a href="12-recover-safely-and-escalate-usefully.html">Chapter 12</a></p>
 
-[Official PDF page 7](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=7)
+[Official PDF page 7](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=7)
 
 </div>
 
@@ -51,7 +51,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="7-make-coding-workflows-repeatable.html">Chapter 7</a></p>
 
-[Official PDF page 7](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=7)
+[Official PDF page 7](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=7)
 
 </div>
 
@@ -61,7 +61,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="1-choose-the-smallest-useful-architecture.html">Chapter 1</a> · <a href="3-delegate-with-explicit-contracts.html">Chapter 3</a> · <a href="10-evaluate-the-whole-system.html">Chapter 10</a></p>
 
-[Official PDF page 8](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=8)
+[Official PDF page 8](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=8)
 
 </div>
 
@@ -71,7 +71,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="3-delegate-with-explicit-contracts.html">Chapter 3</a></p>
 
-[Official PDF page 8](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=8)
+[Official PDF page 8](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=8)
 
 </div>
 
@@ -84,7 +84,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="4-design-tools-the-model-can-select-correctly.html">Chapter 4</a></p>
 
-[Official PDF page 9](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=9)
+[Official PDF page 9](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=9)
 
 </div>
 
@@ -94,7 +94,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="4-design-tools-the-model-can-select-correctly.html">Chapter 4</a> · <a href="5-understand-mcp-and-integration-boundaries.html">Chapter 5</a> · <a href="12-recover-safely-and-escalate-usefully.html">Chapter 12</a></p>
 
-[Official PDF page 9](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=9)
+[Official PDF page 10](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=10)
 
 </div>
 
@@ -104,7 +104,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="4-design-tools-the-model-can-select-correctly.html">Chapter 4</a></p>
 
-[Official PDF page 10](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=10)
+[Official PDF page 10](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=10)
 
 </div>
 
@@ -114,7 +114,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="5-understand-mcp-and-integration-boundaries.html">Chapter 5</a></p>
 
-[Official PDF page 11](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=11)
+[Official PDF page 11](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=11)
 
 </div>
 
@@ -124,7 +124,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="11-manage-context-and-preserve-evidence.html">Chapter 11</a></p>
 
-[Official PDF page 11](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=11)
+[Official PDF page 12](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=12)
 
 </div>
 
@@ -137,7 +137,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="6-put-instructions-and-settings-in-the-right-place.html">Chapter 6</a></p>
 
-[Official PDF page 12](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=12)
+[Official PDF page 12](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=12)
 
 </div>
 
@@ -147,7 +147,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="7-make-coding-workflows-repeatable.html">Chapter 7</a></p>
 
-[Official PDF page 13](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=13)
+[Official PDF page 13](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=13)
 
 </div>
 
@@ -157,7 +157,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="6-put-instructions-and-settings-in-the-right-place.html">Chapter 6</a></p>
 
-[Official PDF page 13](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=13)
+[Official PDF page 13](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=13)
 
 </div>
 
@@ -167,7 +167,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="7-make-coding-workflows-repeatable.html">Chapter 7</a></p>
 
-[Official PDF page 14](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=14)
+[Official PDF page 14](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=14)
 
 </div>
 
@@ -177,7 +177,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="7-make-coding-workflows-repeatable.html">Chapter 7</a> · <a href="8-write-prompts-as-testable-specifications.html">Chapter 8</a></p>
 
-[Official PDF page 14](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=14)
+[Official PDF page 15](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=15)
 
 </div>
 
@@ -187,7 +187,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="7-make-coding-workflows-repeatable.html">Chapter 7</a> · <a href="10-evaluate-the-whole-system.html">Chapter 10</a></p>
 
-[Official PDF page 15](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=15)
+[Official PDF page 15](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=15)
 
 </div>
 
@@ -200,7 +200,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="8-write-prompts-as-testable-specifications.html">Chapter 8</a></p>
 
-[Official PDF page 16](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=16)
+[Official PDF page 16](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=16)
 
 </div>
 
@@ -210,7 +210,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="8-write-prompts-as-testable-specifications.html">Chapter 8</a></p>
 
-[Official PDF page 16](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=16)
+[Official PDF page 16](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=16)
 
 </div>
 
@@ -220,7 +220,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="4-design-tools-the-model-can-select-correctly.html">Chapter 4</a> · <a href="9-validate-structure-and-meaning-separately.html">Chapter 9</a></p>
 
-[Official PDF page 17](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=17)
+[Official PDF page 17](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=17)
 
 </div>
 
@@ -230,7 +230,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="8-write-prompts-as-testable-specifications.html">Chapter 8</a> · <a href="9-validate-structure-and-meaning-separately.html">Chapter 9</a></p>
 
-[Official PDF page 18](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=18)
+[Official PDF page 18](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=18)
 
 </div>
 
@@ -240,7 +240,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="10-evaluate-the-whole-system.html">Chapter 10</a></p>
 
-[Official PDF page 18](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=18)
+[Official PDF page 19](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=19)
 
 </div>
 
@@ -250,7 +250,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="10-evaluate-the-whole-system.html">Chapter 10</a></p>
 
-[Official PDF page 19](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=19)
+[Official PDF page 19](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=19)
 
 </div>
 
@@ -261,9 +261,9 @@ Use this map to find the chapter for each official task statement. The wording c
 
 **5.1 · Manage conversation context to preserve critical information across long interactions**
 
-<p class="coverage-links">Read: <a href="11-manage-context-and-preserve-evidence.html">Chapter 11</a></p>
+<p class="coverage-links">Read: <a href="11-manage-context-and-preserve-evidence.html#example-find-evidence-in-the-middle">Chapter 11: evidence position and coverage</a></p>
 
-[Official PDF page 19](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=19)
+[Official PDF page 20](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=20)
 
 </div>
 
@@ -273,7 +273,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="12-recover-safely-and-escalate-usefully.html">Chapter 12</a></p>
 
-[Official PDF page 20](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=20)
+[Official PDF page 21](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=21)
 
 </div>
 
@@ -283,7 +283,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="3-delegate-with-explicit-contracts.html">Chapter 3</a> · <a href="12-recover-safely-and-escalate-usefully.html">Chapter 12</a></p>
 
-[Official PDF page 21](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=21)
+[Official PDF page 21](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=21)
 
 </div>
 
@@ -293,7 +293,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="3-delegate-with-explicit-contracts.html">Chapter 3</a> · <a href="11-manage-context-and-preserve-evidence.html">Chapter 11</a></p>
 
-[Official PDF page 21](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=21)
+[Official PDF page 22](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=22)
 
 </div>
 
@@ -303,7 +303,7 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="10-evaluate-the-whole-system.html">Chapter 10</a></p>
 
-[Official PDF page 22](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=22)
+[Official PDF page 22](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=22)
 
 </div>
 
@@ -313,14 +313,16 @@ Use this map to find the chapter for each official task statement. The wording c
 
 <p class="coverage-links">Read: <a href="11-manage-context-and-preserve-evidence.html">Chapter 11</a> · <a href="12-recover-safely-and-escalate-usefully.html">Chapter 12</a></p>
 
-[Official PDF page 23](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=23)
+[Official PDF page 23](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=23)
 
 </div>
 
 
 ## Scope and version reminders
 
-The official guide explicitly excludes detailed streaming, computer use, vision, authentication protocols, MCP hosting, cloud-provider setup, embedding and vector database implementation, model benchmarking, and tokenization. This book mentions some operational boundaries only to prevent misconceptions, not to enlarge the exam syllabus. Prompt caching is included only at awareness level.
+The official guide explicitly excludes detailed streaming, computer use, vision, authentication protocols, MCP hosting, cloud-provider setup, embedding and vector database implementation, model benchmarking, and tokenization. This book mentions some operational boundaries only to prevent misconceptions, not to enlarge the exam syllabus. Prompt caching is included only at awareness level. [Exam guide, out-of-scope topics, PDF pages 41–42](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=41).
+
+The v1.1 appendix also lists some topics under “Out-of-Scope Topics” that appear in the core task statements, including MCP configuration and skill settings. This map follows the numbered task statements and does not resolve that discrepancy or predict whether those topics will appear on an individual exam. Compare [objective 2.4](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=11), [objective 3.2](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=13), and the [appendix](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=41).
 
 Three distinctions deserve special attention: the blueprint’s Task terminology versus current Agent naming; tool approval settings versus actual tool availability and enforcement; and ordinary tool schemas versus strict structured-output guarantees. Also distinguish optional properties from nullable values. Use the guide to understand the exam vocabulary and current documentation to implement a real application.
 

@@ -55,7 +55,7 @@ Common locations and syntax include:
 - **Imports:** An `@` reference to another instruction file
 - **Inspection:** `/memory` to inspect relevant instruction sources
 
-Imports help keep standards modular. Inspect the loaded sources rather than guessing why a teammate sees different behavior. [Exam guide, objective 3.1](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=12)
+Imports help keep standards modular. Inspect the loaded sources rather than guessing why a teammate sees different behavior. [Exam guide, objective 3.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=12)
 
 ## Scope rules to the files that need them
 
@@ -63,7 +63,7 @@ A rule in `.claude/rules` can use YAML frontmatter with a `paths` field containi
 
 Use a directory's `CLAUDE.md` when the conventions apply only to that subtree. Keep scoped rules focused so unrelated tasks do not load unnecessary guidance.
 
-The exam guide describes path activation in terms of editing. Check the current documentation for the precise loading behavior in your version. [Exam guide, objective 3.3](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=13)
+The exam guide describes path activation in terms of editing. Check the current documentation for the precise loading behavior in your version. [Exam guide, objective 3.3](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=13)
 
 <span id="debug-instruction-problems"></span>
 

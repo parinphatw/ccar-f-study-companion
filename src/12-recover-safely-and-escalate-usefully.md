@@ -62,7 +62,7 @@ A customer may report both a delayed shipment and a duplicate charge. Treat thes
 - Track each concern separately. Resolving the shipment question must not silently close the billing issue.
 - Combine the results into one coherent response that addresses both concerns.
 
-[Exam guide, objective 1.4](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=7)
+[Exam guide, objective 1.4](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=7)
 
 <span id="escalation-packet"></span>
 
@@ -103,7 +103,7 @@ An explicit request to speak to a human should be honored without forcing anothe
 
 Frustration alone is different. Acknowledge it and offer a useful resolution if the user has not requested a human. A complex-sounding request does not automatically need escalation, but a silent or contradictory policy does.
 
-If several customer records match, ask for an identifier that distinguishes them. Do not choose the person who seems most plausible. [Exam guide, objective 5.2](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=20)
+If several customer records match, ask for an identifier that distinguishes them. Do not choose the person who seems most plausible. [Exam guide, objective 5.2](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=21)
 
 ## Preserve failures in research too
 

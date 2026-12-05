@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
+            window.path_to_searchindex_js = "searchindex-adace877.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -230,13 +230,22 @@
 </section>
 <p><span id="configuration-and-resources-to-recognize"></span></p>
 <h2 id="recognize-configuration-paths"><a class="header" href="#recognize-configuration-paths">Recognize configuration paths</a></h2>
-<p>The exam guide places:</p>
-<ul>
-<li>Shared MCP configuration in the project’s <code>.mcp.json</code></li>
-<li>Personal server configuration in <code>~/.claude.json</code></li>
-</ul>
+<p>Use <a href="https://code.claude.com/docs/en/mcp#mcp-installation-scopes">Claude Code’s MCP installation scopes</a> to match the audience:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>What you need</th><th>Scope</th><th>Where configuration lives</th></tr>
+</thead>
+<tbody>
+<tr><td>Everyone who works on Northstar’s support repository should get the same catalog connector.</td><td><code>project</code> (shared by the team)</td><td>Check in <code>.mcp.json</code> at the project root.</td></tr>
+<tr><td>You want your private notes connector in all your projects.</td><td><code>user</code> (personal across projects)</td><td><code>~/.claude.json</code>, user-wide configuration.</td></tr>
+<tr><td>Only you need the test catalog in this one repository.</td><td><code>local</code> (private to you in this project)</td><td><code>~/.claude.json</code>, under that project’s entry.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Choose by who should receive the configuration and where it should load, not by how popular the integration is. Shared configuration does not automatically provision credentials or grant service access. A literal token in a checked-in <code>.mcp.json</code> would be shared with anyone who can read it.</p>
 <p>An environment reference such as <code>${SERVICE_TOKEN}</code> avoids putting a literal credential in committed configuration. The environment and logs still need protection.</p>
-<p>One agent can use tools from several connected servers. It does not need to disconnect one server before using another. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=11">Exam guide, objective 2.4</a></p>
+<p>One agent can use tools from several connected servers. It does not need to disconnect one server before using another. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=11">Exam guide, objective 2.4</a></p>
 <h2 id="choose-resources-and-tools-for-their-purpose"><a class="header" href="#choose-resources-and-tools-for-their-purpose">Choose resources and tools for their purpose</a></h2>
 <p>Use <strong>resources</strong> to expose discoverable context, such as a documentation catalog or schema. Use <strong>tools</strong> for operations, such as searching a catalog or retrieving a current record.</p>
 <p>A useful catalog shows the agent what material exists. That can reduce exploratory calls made while guessing where to look.</p>
@@ -248,7 +257,7 @@
 <li>Messages API client-tool results use <code>is_error</code>.</li>
 </ul>
 <p>Do not interchange them.</p>
-<p>A useful custom error payload can include the error category, whether a retry is appropriate, an explanation, the attempted operation, and any partial result. Those payload fields are application conventions. MCP does not require that exact custom schema. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=9">Exam guide, objective 2.2</a></p>
+<p>A useful custom error payload can include the error category, whether a retry is appropriate, an explanation, the attempted operation, and any partial result. Those payload fields are application conventions. MCP does not require that exact custom schema. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=10">Exam guide, objective 2.2</a></p>
 <h2 id="mini-lab"><a class="header" href="#mini-lab">Mini lab</a></h2>
 <p>For a hypothetical CRM tool, identify the host, server, authenticated identity, allowed records, read operations, write operations, and audit evidence.</p>
 <p>Then ask what a malicious retrieved note could influence. If it could trigger unrestricted exports or arbitrary writes, strengthen the runtime and service controls. An additional prompt warning is not a substitute for those controls.</p>

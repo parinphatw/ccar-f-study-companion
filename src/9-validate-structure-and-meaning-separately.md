@@ -83,7 +83,7 @@ For document extraction, evidence references can make individual fields easier t
 - An optional property may be absent from the object.
 - A nullable property may be present with `null` as its value.
 
-Decide whether each property needs either or both, using the supported schema dialect. For categories, an `enum` can include `unclear`, or `other` with a detail field. This gives unusual inputs somewhere accurate to go instead of forcing them into a known category. [Exam guide, objective 4.3](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=17)
+Decide whether each property needs either or both, using the supported schema dialect. For categories, an `enum` can include `unclear`, or `other` with a detail field. This gives unusual inputs somewhere accurate to go instead of forcing them into a known category. [Exam guide, objective 4.3](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=17)
 
 ## Example: Preserve a disagreement in an invoice
 
@@ -105,6 +105,33 @@ Decide whether each property needs either or both, using the supported schema di
 <p class="example-takeaway"><strong>Takeaway:</strong> Preserve conflicting values and missing evidence instead of forcing them into an apparently complete result.</p>
 
 </section>
+
+## Example: Extract a schedule without inventing values
+
+Northstar digitizes pickup agreements. A value can be in a table, inline in prose, or in a footnote or attachment. Teach equivalent layouts with the same output: in a table, the row `Mon 09:00 | 0 crates` yields numeric `0` crates. In prose, `Monday at 09:00: zero crates` yields the same normalized value and unit. Keep each original phrase and its own source anchor. In a third version, a `See note 2` cell points to `0 crates` in the footnote; cite the note, not just the referring cell. If the note instead says `subject to depot capacity`, preserve it as a qualitative value, not a guessed count. If the agreement refers to an available attachment for the value, cite that attachment and the exact row you used.
+
+Model the schedule as an array of entries, not fixed columns like `pickup_1` and `pickup_2`. This sketch shows an agreement with a table, a footnote, and a missing attachment:
+
+```json
+{
+  "pickups": [
+    {"slot": "Mon 09:00", "kind": "numeric", "count": 0, "unit": "crates", "raw": "0 crates", "source": "agreement.pdf p. 2 row 1"},
+    {"slot": "Wed 11:00", "kind": "qualitative", "count": null, "unit": null, "raw": "subject to depot capacity", "source": "agreement.pdf p. 2 note 2"},
+    {"slot": "Fri 16:00", "kind": "missing", "count": null, "unit": null, "raw": null, "source": null}
+  ],
+  "gaps": [{"slot": "Fri 16:00", "reason": "attachment unavailable", "reference": "agreement.pdf p. 3 refers to Schedule B"}]
+}
+```
+
+All three slot labels are visible in the agreement; if even the slots are in the missing attachment, record the gap without inventing entries. Use a supported schema with required properties, explicit nullable types, an enum for `kind`, and array items for repeated entries. When using `strict: true` on an extraction tool, the supported schema constrains the tool call's inputs. It does not establish that a number was printed, a source anchor exists, or every pickup was extracted. In application code, require an evidenced nonnegative count and unit for `numeric`, quoted evidence and no count for `qualitative`, and a gap explaining any `missing` value. [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use); [exam guide, objective 4.3](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=17).
+
+| Failure | Check and recovery |
+|---|---|
+| `count` is the string `"0"` in an unconstrained output. | **Shape:** the expected type is numeric or null. Validate the schema and output path; do not treat shape repair as fact checking. |
+| `count` is the number `5`, but the cited row says `0 crates`. | **Meaning:** reject the extraction. Give one bounded retry the source row, failed output, and exact mismatch; if still wrong, route for review. |
+| Schedule B is absent. | **Evidence:** obtain it if authorized, or keep the missing state. Another call with the same input cannot recover the absent value. |
+
+Also verify that source rows are covered without duplicates, and keep source units before any conversion. A complete-looking JSON object can still omit an entire schedule row. [Exam guide, objective 4.4](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=18).
 
 ## Chapter summary
 

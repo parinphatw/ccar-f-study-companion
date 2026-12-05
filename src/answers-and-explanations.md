@@ -51,3 +51,51 @@ Chapter 12: An uncertain write may already have happened; a rejected one has a k
 11. D. Authorization is a separate acceptance criterion. A hides harm in an average; B corrupts the evaluation; C does not test the actual behavior.
 
 12. A. The fixed rule belongs in deterministic code, with the model used where language generation is useful. B and C add unjustified complexity; D makes a stable rule depend on fragile memory.
+
+## Case 13 Missing inspection tag
+
+**Correct selections:** B, D.
+
+- **A. Incorrect.** Changing both document length and source does not isolate position.
+- **B. Correct.** The same evidence in different locations isolates the effect being tested.
+- **C. Incorrect.** Absent citation does not show a section was checked or found clear.
+- **D. Correct.** Explicit coverage and a durable source anchor make the findings checkable after compaction.
+- **E. Incorrect.** Confidence is not an inventory of checked material.
+
+Review [Chapter 11: evidence position and coverage](11-manage-context-and-preserve-evidence.md#example-find-evidence-in-the-middle).
+
+## Case 14 Migrating booking records
+
+**Correct selections:** A, C, E.
+
+- **A. Correct.** The list preserves the repeating structure, and each entry can distinguish a number from text or missing evidence.
+- **B. Incorrect.** Zero is a legitimate requirement, not a placeholder for unknown.
+- **C. Correct.** Provenance makes present values auditable and missing evidence visible.
+- **D. Incorrect.** Running the same extraction again cannot supply an unavailable document.
+- **E. Correct.** A correctly typed value can still be wrong or unsupported.
+
+Review [Chapter 9: extracting a schedule](9-validate-structure-and-meaning-separately.md#example-extract-a-schedule-without-inventing-values).
+
+## Case 15 One fixture and one private integration
+
+**Correct selections:** A, D.
+
+- **A. Correct.** Local scope loads in this project only and is private to this user.
+- **B. Incorrect.** Separate credentials do not make shared project configuration private.
+- **C. Incorrect.** User scope still loads across projects; a prose instruction does not change that scope.
+- **D. Correct.** A unique exact match leaves the control unchanged.
+- **E. Incorrect.** Replacing every occurrence would also change the control.
+
+Review [Chapter 5: MCP configuration paths](5-understand-mcp-and-integration-boundaries.md#recognize-configuration-paths) and [Chapter 11: targeted edits](11-manage-context-and-preserve-evidence.md#explore-a-repository-without-loading-everything).
+
+## Case 16 A batch finishes with an incomplete report
+
+**Correct selections:** B, C, E.
+
+- **A. Incorrect.** A replay can raise an import count without completing a new part.
+- **B. Correct.** Stable IDs let the job retain each validated result once and detect replayed results.
+- **C. Correct.** Publication requires coverage of the planned source, not merely a count of result rows.
+- **D. Incorrect.** A failed extraction does not establish that the source contains no records.
+- **E. Correct.** The transient failure may clear on retry, but the report remains incomplete until that part passes validation.
+
+Review [Chapter 10: batch recovery](10-evaluate-the-whole-system.md#example-recover-an-overnight-batch-by-id).

@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
+            window.path_to_searchindex_js = "searchindex-adace877.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -238,7 +238,7 @@
 <li>An optional property may be absent from the object.</li>
 <li>A nullable property may be present with <code>null</code> as its value.</li>
 </ul>
-<p>Decide whether each property needs either or both, using the supported schema dialect. For categories, an <code>enum</code> can include <code>unclear</code>, or <code>other</code> with a detail field. This gives unusual inputs somewhere accurate to go instead of forcing them into a known category. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=17">Exam guide, objective 4.3</a></p>
+<p>Decide whether each property needs either or both, using the supported schema dialect. For categories, an <code>enum</code> can include <code>unclear</code>, or <code>other</code> with a detail field. This gives unusual inputs somewhere accurate to go instead of forcing them into a known category. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=17">Exam guide, objective 4.3</a></p>
 <h2 id="example-preserve-a-disagreement-in-an-invoice"><a class="header" href="#example-preserve-a-disagreement-in-an-invoice">Example: Preserve a disagreement in an invoice</a></h2>
 <section class="worked-example" aria-labelledby="example-9-invoice-title">
 <p class="example-label">Worked example</p>
@@ -256,6 +256,32 @@
 <p class="example-takeaway"><strong>Takeaway:</strong> Preserve conflicting values and missing evidence instead of forcing them into an apparently complete result.</p>
 
 </section>
+<h2 id="example-extract-a-schedule-without-inventing-values"><a class="header" href="#example-extract-a-schedule-without-inventing-values">Example: Extract a schedule without inventing values</a></h2>
+<p>Northstar digitizes pickup agreements. A value can be in a table, inline in prose, or in a footnote or attachment. Teach equivalent layouts with the same output: in a table, the row <code>Mon 09:00 | 0 crates</code> yields numeric <code>0</code> crates. In prose, <code>Monday at 09:00: zero crates</code> yields the same normalized value and unit. Keep each original phrase and its own source anchor. In a third version, a <code>See note 2</code> cell points to <code>0 crates</code> in the footnote; cite the note, not just the referring cell. If the note instead says <code>subject to depot capacity</code>, preserve it as a qualitative value, not a guessed count. If the agreement refers to an available attachment for the value, cite that attachment and the exact row you used.</p>
+<p>Model the schedule as an array of entries, not fixed columns like <code>pickup_1</code> and <code>pickup_2</code>. This sketch shows an agreement with a table, a footnote, and a missing attachment:</p>
+<pre><code class="language-json">{
+  "pickups": [
+    {"slot": "Mon 09:00", "kind": "numeric", "count": 0, "unit": "crates", "raw": "0 crates", "source": "agreement.pdf p. 2 row 1"},
+    {"slot": "Wed 11:00", "kind": "qualitative", "count": null, "unit": null, "raw": "subject to depot capacity", "source": "agreement.pdf p. 2 note 2"},
+    {"slot": "Fri 16:00", "kind": "missing", "count": null, "unit": null, "raw": null, "source": null}
+  ],
+  "gaps": [{"slot": "Fri 16:00", "reason": "attachment unavailable", "reference": "agreement.pdf p. 3 refers to Schedule B"}]
+}
+</code></pre>
+<p>All three slot labels are visible in the agreement; if even the slots are in the missing attachment, record the gap without inventing entries. Use a supported schema with required properties, explicit nullable types, an enum for <code>kind</code>, and array items for repeated entries. When using <code>strict: true</code> on an extraction tool, the supported schema constrains the tool call’s inputs. It does not establish that a number was printed, a source anchor exists, or every pickup was extracted. In application code, require an evidenced nonnegative count and unit for <code>numeric</code>, quoted evidence and no count for <code>qualitative</code>, and a gap explaining any <code>missing</code> value. <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use">Strict tool use</a>; <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=17">exam guide, objective 4.3</a>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Failure</th><th>Check and recovery</th></tr>
+</thead>
+<tbody>
+<tr><td><code>count</code> is the string <code>"0"</code> in an unconstrained output.</td><td><strong>Shape:</strong> the expected type is numeric or null. Validate the schema and output path; do not treat shape repair as fact checking.</td></tr>
+<tr><td><code>count</code> is the number <code>5</code>, but the cited row says <code>0 crates</code>.</td><td><strong>Meaning:</strong> reject the extraction. Give one bounded retry the source row, failed output, and exact mismatch; if still wrong, route for review.</td></tr>
+<tr><td>Schedule B is absent.</td><td><strong>Evidence:</strong> obtain it if authorized, or keep the missing state. Another call with the same input cannot recover the absent value.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Also verify that source rows are covered without duplicates, and keep source units before any conversion. A complete-looking JSON object can still omit an entire schedule row. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=18">Exam guide, objective 4.4</a>.</p>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>
 <li>Valid syntax and a matching schema do not establish truth or eligibility.</li>

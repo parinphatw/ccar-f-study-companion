@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
+            window.path_to_searchindex_js = "searchindex-adace877.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -217,7 +217,7 @@
 <li><strong>Local review:</strong> Inspect each file for problems within that file.</li>
 <li><strong>Cross-file review:</strong> Check interfaces and data flow between files. A caller and the function it calls may disagree even when each looks reasonable in isolation.</li>
 </ol>
-<p>Do not dismiss an issue simply because most repeated reviews missed it. A majority rule can suppress a real problem found by one reviewer. Check the evidence behind the finding. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=19">Exam guide, objective 4.6</a></p>
+<p>Do not dismiss an issue simply because most repeated reviews missed it. A majority rule can suppress a real problem found by one reviewer. Check the evidence behind the finding. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=19">Exam guide, objective 4.6</a></p>
 <h2 id="calibrate-human-review"><a class="header" href="#calibrate-human-review">Calibrate human review</a></h2>
 <p>A model’s self-reported confidence is a signal to test. Do not automatically interpret it as a reliable probability.</p>
 <p>Compare confidence for individual fields with labeled examples. Set review thresholds using the errors you observe. Break results down by document family and field. A strong overall extraction score can hide poor performance on handwritten totals or unusual invoice layouts.</p>
@@ -227,7 +227,7 @@
 <li>Look for patterns where the model is confidently wrong.</li>
 <li>Watch for changes in the kinds of documents arriving.</li>
 </ul>
-<p>Review capacity is limited. Prioritize risk and observed error rates rather than reviewing only the easiest cases. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=22">Exam guide, objective 5.5</a></p>
+<p>Review capacity is limited. Prioritize risk and observed error rates rather than reviewing only the easiest cases. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=22">Exam guide, objective 5.5</a></p>
 <h2 id="optimize-the-measured-bottleneck"><a class="header" href="#optimize-the-measured-bottleneck">Optimize the measured bottleneck</a></h2>
 <p>Measure where time and money go before changing the system:</p>
 <ul>
@@ -239,7 +239,7 @@
 <p><span id="batching-and-deadlines"></span></p>
 <h2 id="choose-batching-for-work-that-can-wait"><a class="header" href="#choose-batching-for-work-that-can-wait">Choose batching for work that can wait</a></h2>
 <p><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">Asynchronous batch processing</a> can suit large sets of independent, nonurgent requests. It is a poor fit for a customer waiting for an immediate support answer, even if it costs less.</p>
-<p>The July 2026 guide describes Message Batches as offering 50 percent cost savings with processing taking up to 24 hours. That is not an interactive response-time promise.</p>
+<p>The v1.1 guide describes a 50 percent batch discount and a 24-hour processing window. Unfinished requests can expire; this is not a guarantee that every request will succeed within 24 hours.</p>
 <p>When using batches:</p>
 <ul>
 <li>Match results to requests using <code>custom_id</code>, not the order in which results are returned.</li>
@@ -247,7 +247,7 @@
 <li>Test the prompt on representative samples before sending the full workload.</li>
 <li>Do not expect a single batch request to perform an interactive client-tool loop. It does not execute a client tool and accept the tool’s result back in the middle of that request.</li>
 </ul>
-<p><a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=18">Exam guide, objective 4.5</a></p>
+<p><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=19">Exam guide, objective 4.5</a></p>
 <h2 id="example-count-waiting-time-before-submission"><a class="header" href="#example-count-waiting-time-before-submission">Example: Count waiting time before submission</a></h2>
 <section class="worked-example" aria-labelledby="example-10-batch-title">
 <p class="example-label">Worked example</p>
@@ -264,6 +264,22 @@
 <p class="example-takeaway"><strong>Takeaway:</strong> Measure the full time from arrival to finished result, including the wait before batch submission.</p>
 
 </section>
+<h2 id="example-recover-an-overnight-batch-by-id"><a class="header" href="#example-recover-an-overnight-batch-by-id">Example: Recover an overnight batch by ID</a></h2>
+<p>Northstar extracts inspection records from four depot reports. Its submission manifest records each <code>custom_id</code>, source revision and expected coverage. The result file comes back in the order <code>depot-4</code>, <code>depot-2</code>, <code>depot-1</code>, <code>depot-3</code>. Join to the manifest by <code>custom_id</code>, not array position. Then classify each result:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Request</th><th>What you observe</th><th>Next step</th></tr>
+</thead>
+<tbody>
+<tr><td><code>depot-1</code></td><td><code>succeeded</code>; field and coverage checks pass.</td><td>Keep the validated result. Do not resubmit it.</td></tr>
+<tr><td><code>depot-2</code></td><td><code>errored</code>; this document exceeds the model’s context budget.</td><td>Split only this source at section boundaries into <code>depot-2-part-01</code> and <code>depot-2-part-02</code>. Record parent ID, source revision, section ranges and merge order. Leave room for prompts and output in each request.</td></tr>
+<tr><td><code>depot-3</code></td><td><code>errored</code>; the request exceeds the selected model’s allowed <code>max_tokens</code> setting.</td><td>Correct the API request parameters, try the corrected shape on one representative Messages request, then resubmit just this work. If the API had succeeded but an extracted value failed a business rule, fix or review the extraction instead.</td></tr>
+<tr><td><code>depot-4</code></td><td><code>errored</code>; the request returned a temporary service error.</td><td>Retry only this request with a bounded retry policy and backoff. Don’t send the whole batch again.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Track attempts by <code>(batch_id, custom_id)</code> and write at most one validated result per logical unit. Use stable child IDs across retries with the same split. When both children for <code>depot-2</code> have validated results, merge in source order; check section coverage, deduplicate records by their source identity, and surface conflicts instead of overwriting silently. Finally reconcile the four parent IDs to the original manifest. If a child is still missing or an attempt expired, record the gap and keep the parent incomplete. Do not restart intentionally canceled work unless it is still wanted.</p>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>
 <li>Evaluate actions, evidence, failures, and final output together.</li>

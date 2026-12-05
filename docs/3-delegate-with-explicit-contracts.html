@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
+            window.path_to_searchindex_js = "searchindex-adace877.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -216,15 +216,65 @@
 <p class="example-takeaway"><strong>Takeaway:</strong> Specify shared assumptions, such as the time range, so that independent findings can be compared.</p>
 
 </section>
+<h2 id="example-a-coordinator-handoff-with-one-missing-source"><a class="header" href="#example-a-coordinator-handoff-with-one-missing-source">Example: A coordinator handoff with one missing source</a></h2>
+<p>Northstar needs a preliminary explanation for missed warehouse pickups on Tuesday. It does not need a final finding about the carrier. The coordinator gives both workers the date, warehouse ID, and the same read-only constraint. In the <strong>exam blueprint’s</strong> parallel pattern, one coordinator response emits both <code>Task</code> calls:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Independent call</th><th>Assignment</th><th>Return to the coordinator</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Task(dock-log, …)</code></td><td>Check scheduled versus actual release at warehouse <code>WH-04</code>.</td><td><code>found</code>: release was 35 minutes late: scheduled 16:00, recorded 16:35 local (<code>dock-log.csv</code>, row 42).</td></tr>
+<tr><td><code>Task(carrier-log, …)</code></td><td>Check whether the truck checked in late.</td><td><code>failed_to_retrieve</code>: carrier export timed out; no check-in record was verified.</td></tr>
+</tbody>
+</table>
+</div>
+<p>While the workers run, the coordinator can prepare the report outline. It waits for each result or a deadline before starting dependent synthesis. At the join, it hands the synthesizer a bounded brief:</p>
+<blockquote>
+<p>Report for Tuesday, <code>WH-04</code>. Verified: dock release was 35 minutes late (<code>dock-log.csv</code>, row 42; scheduled 16:00, recorded 16:35 local). Missing: the carrier export timed out, so truck check-in is unverified. Report the dock delay and the coverage gap; do not assign carrier responsibility.</p>
+</blockquote>
+<p>It can report a verified dock delay now, with a coverage warning. If asked to settle responsibility, it must first retrieve the missing carrier record or escalate. It does not rerun the successful worker.</p>
+<p><strong>TypeScript Agent SDK sketch</strong> (type-checked with <code>@anthropic-ai/claude-agent-sdk</code> 0.3.337; uses Claude Code 2.1.63+ trace naming): Registration does not start workers; the coordinator still needs to invoke them. Inspect the trace and task timings to see what ran concurrently instead of inferring parallelism from the options.</p>
+<pre><code class="language-typescript">import { query, type Options } from "@anthropic-ai/claude-agent-sdk";
+
+const options: Options = {
+  tools: ["Agent", "Read"],
+  allowedTools: ["Agent", "Read"],
+  agents: {
+    "dock-log": {
+      description: "Checks scheduled and actual dock release times.",
+      prompt: "Read the dock log. Report status, time and row; do not infer causes.",
+      tools: ["Read"],
+    },
+    "carrier-log": {
+      description: "Checks carrier arrival records.",
+      prompt: "Read the carrier export. Report status, time and row, or a specific gap.",
+      tools: ["Read"],
+    },
+  },
+};
+
+const run = query({
+  options,
+  prompt: "Investigate Tuesday's missed pickups at WH-04. Ask dock-log to read " +
+    "dock-log.csv and carrier-log to read carrier-export.csv. Start both " +
+    "independent reads without waiting between them. Make no changes. Report " +
+    "verified findings with source locations and call out any unavailable source.",
+});
+for await (const message of run) {
+  if (message.type === "result") console.log(message);
+}
+</code></pre>
+<p><code>agents</code> registers worker types for selection. The top-level <code>tools</code> sets the coordinator’s built-in tool list; each worker’s <code>tools</code> limits its own tool set, subject to the runtime and inherited policy. These settings are not per-file access boundaries. <code>allowedTools</code> is an approval setting, not a declaration that every unlisted tool is hidden or blocked. Enforce real access restrictions at the runtime or application layer. In the documented trace, look for <code>Agent</code> in <code>tool_use</code> (older runtimes emitted <code>Task</code>), <code>Task</code> in the <code>system:init</code> tool list, and <code>parent_tool_use_id</code> on worker messages when correlating them to an invocation. <a href="https://code.claude.com/docs/en/agent-sdk/subagents">Agent SDK subagents</a>; <a href="https://code.claude.com/docs/en/agent-sdk/permissions">SDK permissions</a>. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=5">Exam guide, objectives 1.2</a> and <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=6">objective 1.3</a>.</p>
 <p><span id="blueprint-terminology-and-current-implementations"></span></p>
 <h2 id="keep-exam-terminology-separate-from-runtime-configuration"><a class="header" href="#keep-exam-terminology-separate-from-runtime-configuration">Keep exam terminology separate from runtime configuration</a></h2>
-<p>The July 2026 exam guide uses the following terms:</p>
+<p>The November 2026 v1.1 exam guide uses the following terms:</p>
 <ul>
 <li><code>Task</code> is the spawning mechanism, and the coordinator’s <code>allowedTools</code> must include <code>Task</code>.</li>
 <li><code>AgentDefinition</code> specifies a worker’s <code>description</code>, <code>prompt</code>, and tool restrictions.</li>
 </ul>
 <p>Learn those names so you can interpret the guide’s examples. Current Claude Code documentation uses <code>Agent</code> for subagent invocation. It also distinguishes whether a tool is available from whether its use is automatically approved.</p>
-<p>Do not copy an older configuration into a newer SDK without checking it. Do not assume <code>allowedTools</code> alone provides a security boundary. Check the <a href="https://code.claude.com/docs/en/permissions">current SDK types and permission documentation</a> for the runtime you are using. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=6">Exam guide, objective 1.3</a>; <a href="https://code.claude.com/docs/en/sub-agents">subagent documentation</a>; <a href="https://code.claude.com/docs/en/permissions">permission documentation</a></p>
+<p>Do not copy an older configuration into a newer SDK without checking it. Do not assume <code>allowedTools</code> alone provides a security boundary. Check the <a href="https://code.claude.com/docs/en/permissions">current SDK types and permission documentation</a> for the runtime you are using. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=6">Exam guide, objective 1.3</a>; <a href="https://code.claude.com/docs/en/sub-agents">subagent documentation</a>; <a href="https://code.claude.com/docs/en/permissions">permission documentation</a></p>
 <p>In the blueprint’s coordinator pattern:</p>
 <ul>
 <li>Route communication and recovery through the coordinator.</li>
@@ -241,7 +291,7 @@
 <li><strong>Fork</strong> when comparing independent approaches from a shared starting point. The guide calls this <code>fork_session</code>. Each branch can develop without mixing its assumptions with the other.</li>
 <li><strong>Start fresh with a structured summary</strong> when many old tool results are stale.</li>
 </ul>
-<p>If files have changed, identify the changed paths and require the worker to reread them. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=8">Exam guide, objective 1.7</a></p>
+<p>If files have changed, identify the changed paths and require the worker to reread them. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=8">Exam guide, objective 1.7</a></p>
 <p>For example, a weekend change to Northstar’s order model may invalidate field names from Friday’s analysis. Give Monday’s resumed agent the new commit and changed paths rather than assuming its old context is still correct.</p>
 <p>For crash recovery, save a compact manifest containing worker IDs, task states, evidence paths, and identifiers for completed operations. The coordinator can reload it, check the current state, and resume only unfinished work.</p>
 <p><span id="preserve-uncertainty"></span></p>

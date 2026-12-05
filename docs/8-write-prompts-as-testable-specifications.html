@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
+            window.path_to_searchindex_js = "searchindex-adace877.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -219,7 +219,21 @@
 <p>“Be conservative” does not tell a reviewer what to report. Define the categories that matter and the evidence required for each category.</p>
 <p>For a code-comment review, report a comment that contradicts observable code behavior. Do not flag every imprecise stylistic phrase. Define severity by concrete impact: a possible crash on an ordinary input is different from a formatting preference.</p>
 <p>Track dismissed findings by category and <code>detected_pattern</code>. If one category produces many false alarms, temporarily suppress it while improving the rubric and examples. Otherwise those false alarms can make people distrust accurate findings too.</p>
-<p>Do not replace clear review criteria with a threshold based only on the model’s stated confidence. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=16">Exam guide, objectives 4.1 and 4.4</a></p>
+<p>Do not replace clear review criteria with a threshold based only on the model’s stated confidence. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=16">Exam guide, objective 4.1</a> and <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=18">Exam guide, objective 4.4</a></p>
+<h3 id="example-distinguish-a-defect-from-a-lookalike"><a class="header" href="#example-distinguish-a-defect-from-a-lookalike">Example: Distinguish a defect from a lookalike</a></h3>
+<p>Northstar’s reviewer checks whether exports labeled <strong>complete</strong> actually contain every requested row. It sees two branches that stop collecting after 100 rows:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Input and observed behavior</th><th>Expected review output</th></tr>
+</thead>
+<tbody>
+<tr><td>The request asks for 120 rows in a full CSV. The branch stops at 100 and labels the file complete.</td><td><strong>Report.</strong> The advertised complete export silently drops 20 requested rows. Cite the exit condition and the completion flag.</td></tr>
+<tr><td>The request asks for a preview. The branch stops at 100, labels the output “preview of 120,” and offers the full export.</td><td><strong>Do not report under this rule.</strong> The same cap is allowed for an explicitly partial preview.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Teach the reviewer to check the output contract before reporting the cap. Add a held-out lookalike with an omitted preview label to see whether the reviewer learned the rule rather than memorizing an example. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=16">Exam guide, objectives 4.1 and 4.2</a>.</p>
 <h2 id="use-examples-deliberately"><a class="header" href="#use-examples-deliberately">Use examples deliberately</a></h2>
 <p>Examples should teach decisions, not just output formatting. Include inputs that force the model to apply a rule.</p>
 <section class="worked-example" aria-labelledby="example-8-categories-title">

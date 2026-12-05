@@ -68,7 +68,7 @@ The exam guide distinguishes three `tool_choice` options:
 
 A forced tool choice can be useful when a particular extraction must happen before enrichment. Process the extraction result before allowing the dependent step.
 
-Tool choice directs the model. It does not establish user approval or enforce business prerequisites. Check the current API for model and mode compatibility. [Exam guide, objectives 2.3 and 4.3](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=10)
+Tool choice directs the model. It does not establish user approval or enforce business prerequisites. Check the current API for model and mode compatibility. [Exam guide, objective 2.3](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=10) and [Exam guide, objective 4.3](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=17)
 
 Give each worker the tools its role needs. For example, a synthesis worker may repeatedly need to verify simple source facts. A narrow `verify_fact` tool can avoid unnecessary trips back to the coordinator, while deeper research stays with the research worker. Add this capability for a demonstrated need rather than giving every agent every tool.
 

@@ -24,6 +24,28 @@ Preserve uncertainty in the wording. “The carrier may have lost the parcel” 
 
 Preserve restrictions such as “do not issue a credit yet.” Losing a restriction can cause more harm than losing background detail.
 
+## Example: Find evidence in the middle
+
+**Try it:** A long incident packet contains one decisive line: `Order NS-7842: approved credit USD 17.40; not issued` (`incident-12`, §4, row 8). Make three copies with this same section near the beginning, the middle, or the end. Move the whole section, including its source label, past unrelated sections. Keep the other text, input length, model settings, and question fixed: “Which order has an approved but unissued credit? Give the exact amount and source.” Which copy is more likely to be missed?
+
+**What to look for:** [Lost-in-the-middle research](https://aclanthology.org/2024.tacl-1.9/) found that models can use the same evidence less reliably in the middle of a long input than near either end. Compare exact ID, amount, state, and source across the three placements. Repeat with other records before drawing a conclusion about your system. If all three runs miss the credit, inspect retrieval, truncation, and task wording too. Position is a hypothesis, not a diagnosis. [Exam guide, objective 5.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=20)
+
+**Make coverage visible:** Give each section a focused pass with the same question, then synthesize only after checking the section list. Use separate states for each section:
+
+- Intake — checked; no matching record.
+- Authorization — checked; matching record at §4, row 8.
+- Payment receipts — unavailable; not checked.
+
+The receipt gap limits what you can say about current execution status.
+
+Keep a compact evidence ledger in a project scratchpad or application store outside the chat. After compaction, reload it rather than reconstructing exact facts from the summary:
+
+| Verified ID | Amount | Source anchor | State / next check |
+|---|---|---|---|
+| `NS-7842` | USD 17.40 | `incident-12` §4, row 8 | Approved; source says not issued at the time of the incident. Current receipt unavailable; reconcile before taking action. |
+
+The chat summary can say “one credit needs reconciliation.” The scratchpad preserves which credit, the exact amount, and how to verify it. Keep it current and protect it like the source records. This is the same scratchpad pattern you can use to retain file paths and verified identifiers during large codebase exploration. [Exam guide, objective 5.4](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=22).
+
 <span id="worked-example"></span>
 
 ## Example: A summary changes the scope of approval
@@ -70,7 +92,13 @@ Choose a tool that matches the operation:
 
 Do not default to a shell command when a narrow file tool expresses the operation more clearly.
 
-If `Edit` fails because the target text appears more than once, reread the full current file. Then supply a unique anchor. Alternatively, use a careful `Read` plus `Write` replacement that preserves unrelated content. Repeating the same ambiguous edit does not solve the problem. [Exam guide, objective 2.5](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=11)
+Read the current file before deciding how to replace text. For example, if `timeout_ms: 500` appears in two fixtures:
+
+- **Change one:** Include surrounding lines in `old_string` so it matches only the intended fixture.
+- **Change every occurrence:** Set `replace_all: true` only after checking every match and confirming they all need the same change. Review the resulting diff.
+- **Use a reviewed fallback:** If a narrow exact replacement is impractical, read the full current file, prepare the smallest whole-file change, check that the file has not changed since the read, then use `Write` only with the same authorization. Inspect the diff and run the relevant checks. A rejected edit does not grant permission to write another way.
+
+[Claude Code Edit behavior](https://code.claude.com/docs/en/tools-reference#edit-tool-behavior); [Exam guide, objective 2.5](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=12)
 
 To trace behavior through a repository:
 
@@ -80,7 +108,7 @@ To trace behavior through a repository:
 4. If wrappers re-export the function under other names, search those names too.
 5. Save a short map of important modules, relationships, open questions, and evidence paths.
 
-An `Explore` worker can handle verbose discovery and pass compact findings into the next phase. `/compact` can shorten an oversized session. Keep durable facts and a recovery manifest outside the summary so work can resume without relying on everything having survived compaction. [Exam guide, objective 5.4](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=21)
+An `Explore` worker can handle verbose discovery and pass compact findings into the next phase. `/compact` can shorten an oversized session. Keep durable facts and a recovery manifest outside the summary so work can resume without relying on everything having survived compaction. [Exam guide, objective 5.4](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=22)
 
 For a long research input, put a concise statement of the key findings and constraints near the beginning. Put detailed evidence in labeled sections. Remove irrelevant tool fields, but preserve exact amounts, dates, identifiers, and user expectations. A promised date should not become “soon.”
 
@@ -112,7 +140,7 @@ Publication date and collection date answer different questions. A report publis
 
 Keep conflicting values and their sources until the coordinator can justify a resolution. If the conflict remains unresolved, show both values and label the disagreement.
 
-Choose a presentation suited to the information. A table can compare financial figures across periods. Prose can explain a news development. A structured list can present technical findings. A shared evidence schema does not require every final answer to look the same. [Exam guide, objective 5.6](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=23)
+Choose a presentation suited to the information. A table can compare financial figures across periods. Prose can explain a news development. A structured list can present technical findings. A shared evidence schema does not require every final answer to look the same. [Exam guide, objective 5.6](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=23)
 
 ## Chapter summary
 

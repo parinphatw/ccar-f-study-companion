@@ -57,8 +57,12 @@ The two repositories below were consulted to distinguish Foundations from Profes
 [Vkorost. Claude Certified Architect Professional guide.](https://github.com/vkorost/claude-certified-architect-professional-guide)
 
 
-24. [Anthropic. Claude Certified Architect Foundations Exam Guide. Version 1.0, effective July 2026, CCAR-F. Official PDF; 39 PDF pages.](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf)
+24. [Anthropic. Claude Certified Architect Foundations Exam Guide. Version 1.1, effective November 2026, CCAR-F. Official PDF; 42 PDF pages.](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf)
 
+
+25. [Liu et al. Lost in the Middle: How Language Models Use Long Contexts. TACL, 2024.](https://aclanthology.org/2024.tacl-1.9/)
+
+The exam reference above is the November 2026 v1.1 blueprint. The added SDK, MCP, skills, Edit, strict tool use, and batch examples cite the relevant product documentation in their chapters.
 
 ## Attribution and publication notes
 

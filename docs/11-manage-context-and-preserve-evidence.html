@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
+            window.path_to_searchindex_js = "searchindex-adace877.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -195,6 +195,28 @@
 <p>A short evidence summary with retrievable originals can be more useful than repeated search results or raw debug logs.</p>
 <p>Preserve uncertainty in the wording. “The carrier may have lost the parcel” must not become “the carrier lost the parcel.” Keep the source of the claim too.</p>
 <p>Preserve restrictions such as “do not issue a credit yet.” Losing a restriction can cause more harm than losing background detail.</p>
+<h2 id="example-find-evidence-in-the-middle"><a class="header" href="#example-find-evidence-in-the-middle">Example: Find evidence in the middle</a></h2>
+<p><strong>Try it:</strong> A long incident packet contains one decisive line: <code>Order NS-7842: approved credit USD 17.40; not issued</code> (<code>incident-12</code>, §4, row 8). Make three copies with this same section near the beginning, the middle, or the end. Move the whole section, including its source label, past unrelated sections. Keep the other text, input length, model settings, and question fixed: “Which order has an approved but unissued credit? Give the exact amount and source.” Which copy is more likely to be missed?</p>
+<p><strong>What to look for:</strong> <a href="https://aclanthology.org/2024.tacl-1.9/">Lost-in-the-middle research</a> found that models can use the same evidence less reliably in the middle of a long input than near either end. Compare exact ID, amount, state, and source across the three placements. Repeat with other records before drawing a conclusion about your system. If all three runs miss the credit, inspect retrieval, truncation, and task wording too. Position is a hypothesis, not a diagnosis. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=20">Exam guide, objective 5.1</a></p>
+<p><strong>Make coverage visible:</strong> Give each section a focused pass with the same question, then synthesize only after checking the section list. Use separate states for each section:</p>
+<ul>
+<li>Intake — checked; no matching record.</li>
+<li>Authorization — checked; matching record at §4, row 8.</li>
+<li>Payment receipts — unavailable; not checked.</li>
+</ul>
+<p>The receipt gap limits what you can say about current execution status.</p>
+<p>Keep a compact evidence ledger in a project scratchpad or application store outside the chat. After compaction, reload it rather than reconstructing exact facts from the summary:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Verified ID</th><th>Amount</th><th>Source anchor</th><th>State / next check</th></tr>
+</thead>
+<tbody>
+<tr><td><code>NS-7842</code></td><td>USD 17.40</td><td><code>incident-12</code> §4, row 8</td><td>Approved; source says not issued at the time of the incident. Current receipt unavailable; reconcile before taking action.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The chat summary can say “one credit needs reconciliation.” The scratchpad preserves which credit, the exact amount, and how to verify it. Keep it current and protect it like the source records. This is the same scratchpad pattern you can use to retain file paths and verified identifiers during large codebase exploration. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=22">Exam guide, objective 5.4</a>.</p>
 <p><span id="worked-example"></span></p>
 <h2 id="example-a-summary-changes-the-scope-of-approval"><a class="header" href="#example-a-summary-changes-the-scope-of-approval">Example: A summary changes the scope of approval</a></h2>
 <section class="worked-example" aria-labelledby="example-11-title">
@@ -224,7 +246,13 @@
 <li><code>Bash</code> runs commands such as tests.</li>
 </ul>
 <p>Do not default to a shell command when a narrow file tool expresses the operation more clearly.</p>
-<p>If <code>Edit</code> fails because the target text appears more than once, reread the full current file. Then supply a unique anchor. Alternatively, use a careful <code>Read</code> plus <code>Write</code> replacement that preserves unrelated content. Repeating the same ambiguous edit does not solve the problem. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=11">Exam guide, objective 2.5</a></p>
+<p>Read the current file before deciding how to replace text. For example, if <code>timeout_ms: 500</code> appears in two fixtures:</p>
+<ul>
+<li><strong>Change one:</strong> Include surrounding lines in <code>old_string</code> so it matches only the intended fixture.</li>
+<li><strong>Change every occurrence:</strong> Set <code>replace_all: true</code> only after checking every match and confirming they all need the same change. Review the resulting diff.</li>
+<li><strong>Use a reviewed fallback:</strong> If a narrow exact replacement is impractical, read the full current file, prepare the smallest whole-file change, check that the file has not changed since the read, then use <code>Write</code> only with the same authorization. Inspect the diff and run the relevant checks. A rejected edit does not grant permission to write another way.</li>
+</ul>
+<p><a href="https://code.claude.com/docs/en/tools-reference#edit-tool-behavior">Claude Code Edit behavior</a>; <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=12">Exam guide, objective 2.5</a></p>
 <p>To trace behavior through a repository:</p>
 <ol>
 <li>Find an entry point.</li>
@@ -233,7 +261,7 @@
 <li>If wrappers re-export the function under other names, search those names too.</li>
 <li>Save a short map of important modules, relationships, open questions, and evidence paths.</li>
 </ol>
-<p>An <code>Explore</code> worker can handle verbose discovery and pass compact findings into the next phase. <code>/compact</code> can shorten an oversized session. Keep durable facts and a recovery manifest outside the summary so work can resume without relying on everything having survived compaction. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=21">Exam guide, objective 5.4</a></p>
+<p>An <code>Explore</code> worker can handle verbose discovery and pass compact findings into the next phase. <code>/compact</code> can shorten an oversized session. Keep durable facts and a recovery manifest outside the summary so work can resume without relying on everything having survived compaction. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=22">Exam guide, objective 5.4</a></p>
 <p>For a long research input, put a concise statement of the key findings and constraints near the beginning. Put detailed evidence in labeled sections. Remove irrelevant tool fields, but preserve exact amounts, dates, identifiers, and user expectations. A promised date should not become “soon.”</p>
 <h2 id="ground-answers-in-sources"><a class="header" href="#ground-answers-in-sources">Ground answers in sources</a></h2>
 <p>Citations let readers trace claims to evidence. The Claude API supports <a href="https://platform.claude.com/docs/en/build-with-claude/citations">document citation features</a> for supported document content.</p>
@@ -257,7 +285,7 @@
 </ul>
 <p>Publication date and collection date answer different questions. A report published this year may describe last year’s population.</p>
 <p>Keep conflicting values and their sources until the coordinator can justify a resolution. If the conflict remains unresolved, show both values and label the disagreement.</p>
-<p>Choose a presentation suited to the information. A table can compare financial figures across periods. Prose can explain a news development. A structured list can present technical findings. A shared evidence schema does not require every final answer to look the same. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=23">Exam guide, objective 5.6</a></p>
+<p>Choose a presentation suited to the information. A table can compare financial figures across periods. Prose can explain a news development. A structured list can present technical findings. A shared evidence schema does not require every final answer to look the same. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=23">Exam guide, objective 5.6</a></p>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>
 <li>Context selection affects correctness as well as token use.</li>

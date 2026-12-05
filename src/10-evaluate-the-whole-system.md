@@ -57,7 +57,7 @@ For a broad change, use two kinds of review:
 1. **Local review:** Inspect each file for problems within that file.
 2. **Cross-file review:** Check interfaces and data flow between files. A caller and the function it calls may disagree even when each looks reasonable in isolation.
 
-Do not dismiss an issue simply because most repeated reviews missed it. A majority rule can suppress a real problem found by one reviewer. Check the evidence behind the finding. [Exam guide, objective 4.6](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=19)
+Do not dismiss an issue simply because most repeated reviews missed it. A majority rule can suppress a real problem found by one reviewer. Check the evidence behind the finding. [Exam guide, objective 4.6](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=19)
 
 ## Calibrate human review
 
@@ -71,7 +71,7 @@ Send ambiguous, conflicting, and low-confidence results to human review. Also au
 - Look for patterns where the model is confidently wrong.
 - Watch for changes in the kinds of documents arriving.
 
-Review capacity is limited. Prioritize risk and observed error rates rather than reviewing only the easiest cases. [Exam guide, objective 5.5](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=22)
+Review capacity is limited. Prioritize risk and observed error rates rather than reviewing only the easiest cases. [Exam guide, objective 5.5](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=22)
 
 ## Optimize the measured bottleneck
 
@@ -89,7 +89,7 @@ Prompt caching reuses computation for a prompt prefix. It does not cache verifie
 
 [Asynchronous batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) can suit large sets of independent, nonurgent requests. It is a poor fit for a customer waiting for an immediate support answer, even if it costs less.
 
-The July 2026 guide describes Message Batches as offering 50 percent cost savings with processing taking up to 24 hours. That is not an interactive response-time promise.
+The v1.1 guide describes a 50 percent batch discount and a 24-hour processing window. Unfinished requests can expire; this is not a guarantee that every request will succeed within 24 hours.
 
 When using batches:
 
@@ -98,7 +98,7 @@ When using batches:
 - Test the prompt on representative samples before sending the full workload.
 - Do not expect a single batch request to perform an interactive client-tool loop. It does not execute a client tool and accept the tool's result back in the middle of that request.
 
-[Exam guide, objective 4.5](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=18)
+[Exam guide, objective 4.5](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=19)
 
 ## Example: Count waiting time before submission
 
@@ -119,6 +119,19 @@ When using batches:
 <p class="example-takeaway"><strong>Takeaway:</strong> Measure the full time from arrival to finished result, including the wait before batch submission.</p>
 
 </section>
+
+## Example: Recover an overnight batch by ID
+
+Northstar extracts inspection records from four depot reports. Its submission manifest records each `custom_id`, source revision and expected coverage. The result file comes back in the order `depot-4`, `depot-2`, `depot-1`, `depot-3`. Join to the manifest by `custom_id`, not array position. Then classify each result:
+
+| Request | What you observe | Next step |
+|---|---|---|
+| `depot-1` | `succeeded`; field and coverage checks pass. | Keep the validated result. Do not resubmit it. |
+| `depot-2` | `errored`; this document exceeds the model's context budget. | Split only this source at section boundaries into `depot-2-part-01` and `depot-2-part-02`. Record parent ID, source revision, section ranges and merge order. Leave room for prompts and output in each request. |
+| `depot-3` | `errored`; the request exceeds the selected model’s allowed `max_tokens` setting. | Correct the API request parameters, try the corrected shape on one representative Messages request, then resubmit just this work. If the API had succeeded but an extracted value failed a business rule, fix or review the extraction instead. |
+| `depot-4` | `errored`; the request returned a temporary service error. | Retry only this request with a bounded retry policy and backoff. Don't send the whole batch again. |
+
+Track attempts by `(batch_id, custom_id)` and write at most one validated result per logical unit. Use stable child IDs across retries with the same split. When both children for `depot-2` have validated results, merge in source order; check section coverage, deduplicate records by their source identity, and surface conflicts instead of overwriting silently. Finally reconcile the four parent IDs to the original manifest. If a child is still missing or an attempt expired, record the gap and keep the parent incomplete. Do not restart intentionally canceled work unless it is still wanted.
 
 ## Chapter summary
 

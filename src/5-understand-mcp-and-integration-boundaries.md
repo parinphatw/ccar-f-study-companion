@@ -80,14 +80,19 @@ A local server runs with local privileges, so “local” does not automatically
 
 ## Recognize configuration paths
 
-The exam guide places:
+Use [Claude Code's MCP installation scopes](https://code.claude.com/docs/en/mcp#mcp-installation-scopes) to match the audience:
 
-- Shared MCP configuration in the project's `.mcp.json`
-- Personal server configuration in `~/.claude.json`
+| What you need | Scope | Where configuration lives |
+|---|---|---|
+| Everyone who works on Northstar's support repository should get the same catalog connector. | `project` (shared by the team) | Check in `.mcp.json` at the project root. |
+| You want your private notes connector in all your projects. | `user` (personal across projects) | `~/.claude.json`, user-wide configuration. |
+| Only you need the test catalog in this one repository. | `local` (private to you in this project) | `~/.claude.json`, under that project's entry. |
+
+Choose by who should receive the configuration and where it should load, not by how popular the integration is. Shared configuration does not automatically provision credentials or grant service access. A literal token in a checked-in `.mcp.json` would be shared with anyone who can read it.
 
 An environment reference such as `${SERVICE_TOKEN}` avoids putting a literal credential in committed configuration. The environment and logs still need protection.
 
-One agent can use tools from several connected servers. It does not need to disconnect one server before using another. [Exam guide, objective 2.4](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=11)
+One agent can use tools from several connected servers. It does not need to disconnect one server before using another. [Exam guide, objective 2.4](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=11)
 
 ## Choose resources and tools for their purpose
 
@@ -106,7 +111,7 @@ Two similar field names belong to different protocols:
 
 Do not interchange them.
 
-A useful custom error payload can include the error category, whether a retry is appropriate, an explanation, the attempted operation, and any partial result. Those payload fields are application conventions. MCP does not require that exact custom schema. [Exam guide, objective 2.2](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=9)
+A useful custom error payload can include the error category, whether a retry is appropriate, an explanation, the attempted operation, and any partial result. Those payload fields are application conventions. MCP does not require that exact custom schema. [Exam guide, objective 2.2](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=10)
 
 ## Mini lab
 

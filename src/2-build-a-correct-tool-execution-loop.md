@@ -91,7 +91,7 @@ For the exam blueprint's core loop:
 
 Do not search the assistant's text for words such as “done.” A response can contain text and still require tool processing.
 
-An iteration ceiling limits how long the loop may run. It does not define success. If the ceiling is reached before the work finishes, report an incomplete or escalated state. [Exam guide, objective 1.1](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=5)
+An iteration ceiling limits how long the loop may run. It does not define success. If the ceiling is reached before the work finishes, report an incomplete or escalated state. [Exam guide, objective 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=5)
 
 <span id="pseudocode-to-remember"></span>
 

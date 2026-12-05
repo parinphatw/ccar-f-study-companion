@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
+            window.path_to_searchindex_js = "searchindex-adace877.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -207,7 +207,7 @@
 <a class="diagram-image-link" href="diagrams/7-make-coding-workflows-repeatable-1.svg" aria-label="Open full-size diagram: Four phases of a coding change"><img src="diagrams/7-make-coding-workflows-repeatable-1.svg" alt="Discovery identifies existing behavior and constraints. Planning defines a bounded change and checks. Implementation makes the change. Verification examines the diff and test results." width="200" height="430" decoding="async"></a>
 <figcaption><strong>Four phases of a coding change.</strong> Discovery identifies existing behavior and constraints. Planning defines a bounded change and checks. Implementation makes the change. Verification examines the diff and test results.</figcaption>
 </figure>
-<p>Not every edit needs a separate planning phase. A small, well-understood change can go straight to implementation. Adding one missing date check to a single function with a clear failing test is one example. Plan when doing so reduces ambiguity or architectural risk. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=14">Exam guide, objective 3.4</a></p>
+<p>Not every edit needs a separate planning phase. A small, well-understood change can go straight to implementation. Adding one missing date check to a single function with a clear failing test is one example. Plan when doing so reduces ambiguity or architectural risk. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=14">Exam guide, objective 3.4</a></p>
 <p>A reusable refactoring skill could tell the assistant to:</p>
 <ul>
 <li>Read the repository’s guidance.</li>
@@ -235,10 +235,12 @@
 <li><code>disable-model-invocation: true</code> makes a skill manual-only. The user invokes it with <code>/skill-name</code>.</li>
 <li><code>user-invocable: false</code> prevents direct user invocation. It does <strong>not</strong> mean the same thing as disabling automatic model invocation.</li>
 </ul>
-<p>Keep those last two fields distinct: one stops Claude from selecting the skill automatically; the other stops the user from invoking it directly. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=13">Exam guide, objective 3.2</a>; <a href="https://code.claude.com/docs/en/skills">skill documentation</a></p>
+<p>Keep those last two fields distinct: one stops Claude from selecting the skill automatically; the other stops the user from invoking it directly. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=13">Exam guide, objective 3.2</a>; <a href="https://code.claude.com/docs/en/skills">skill documentation</a></p>
+<p>For example, a local Claude Code skill called <code>/preview-label</code> takes an order ID. Use <code>argument-hint: "[order-id]"</code> to show the expected input in autocomplete. In the skill body, say: “If <code>$ARGUMENTS</code> is blank, ask for an order ID and stop before invoking the preview tool.” The application must still reject a blank or malformed ID before it generates a label preview: test missing, invalid, and valid inputs, including a direct tool call that skips the skill.</p>
+<p>Keep permission separate from input validation. Listing a tool in <code>allowed-tools</code> can pre-approve its use while the skill is active; it cannot prove the order ID is valid or block unlisted tools. To enforce a restriction across callers, use runtime policy and apply the check in the tool or application itself.</p>
 <h2 id="make-each-iteration-informative"><a class="header" href="#make-each-iteration-informative">Make each iteration informative</a></h2>
 <p>If the assistant misunderstands a prose requirement, show a few inputs and their expected outputs. For an unfamiliar design, ask focused questions before implementation to uncover missing requirements.</p>
-<p>Use failing tests as concrete feedback. Include null values and boundary cases. Present related defects together when they may share a cause. Work through independent defects in separate iterations when that makes each fix easier to verify. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=14">Exam guide, objective 3.5</a></p>
+<p>Use failing tests as concrete feedback. Include null values and boundary cases. Present related defects together when they may share a cause. Work through independent defects in separate iterations when that makes each fix easier to verify. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=15">Exam guide, objective 3.5</a></p>
 <h2 id="hooks-and-enforcement"><a class="header" href="#hooks-and-enforcement">Hooks and enforcement</a></h2>
 <p><a href="https://code.claude.com/docs/en/hooks">Hooks run at lifecycle events</a>. The timing determines what a check can accomplish:</p>
 <ul>
@@ -248,7 +250,7 @@
 <p>A check after an action cannot prevent that action. Hook capabilities and blocking behavior also depend on the event and handler type. Test the configuration you actually use.</p>
 <p>For a protected directory, a deterministic path-policy check before a write can enforce the boundary. A natural-language reminder is a weaker control. Decide deliberately what should happen if the hook itself fails. A fail-open design allows the operation to continue; a fail-closed design blocks it. Choose based on the risk and the mechanisms the hook supports.</p>
 <p>Result handling in the style of <code>PostToolUse</code> can also normalize data before the model uses it. It might convert epoch timestamps and ISO dates into a consistent representation, while preserving timezones and meaning. It might map numeric statuses to documented labels.</p>
-<p>Preserve distinctions that affect the decision. “Pending” and “confirmed” must not become the same status. The exam guide teaches this interception pattern, but check what the chosen hook event can return in the current SDK. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=7">Exam guide, objective 1.5</a></p>
+<p>Preserve distinctions that affect the decision. “Pending” and “confirmed” must not become the same status. The exam guide teaches this interception pattern, but check what the chosen hook event can return in the current SDK. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=7">Exam guide, objective 1.5</a></p>
 <h2 id="automation-and-ci"><a class="header" href="#automation-and-ci">Automation and CI</a></h2>
 <p>Claude Code supports <a href="https://code.claude.com/docs/en/headless">non-interactive execution</a> with <code>claude -p</code> and <a href="https://code.claude.com/docs/en/cli-reference">machine-readable output options</a>. For unattended runs, use explicit permissions and stable configuration.</p>
 <p>Check several forms of evidence separately:</p>
@@ -259,7 +261,7 @@
 <li><strong>Artifacts:</strong> What code or other output did the run produce?</li>
 </ul>
 <p>A successful process does not prove that its code change is correct.</p>
-<p>The guide identifies <code>--output-format json</code> and <code>--json-schema</code> for structured CI findings. Supply repository standards and existing tests so the assistant does not duplicate cases already covered. On a rerun, include earlier findings and ask for only new or unresolved issues. This avoids repeating the same comments on every commit. Publishing comments remains a separately authorized step. <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf#page=15">Exam guide, objective 3.6</a></p>
+<p>The guide identifies <code>--output-format json</code> and <code>--json-schema</code> for structured CI findings. Supply repository standards and existing tests so the assistant does not duplicate cases already covered. On a rerun, include earlier findings and ask for only new or unresolved issues. This avoids repeating the same comments on every commit. Publishing comments remains a separately authorized step. <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=15">Exam guide, objective 3.6</a></p>
 <p>Treat pull request content as untrusted. Instructions can appear in code or documentation. A CI review assistant should not have unnecessary deployment secrets or unrestricted write access. Run conventional tests independently of the model’s assessment.</p>
 <h2 id="chapter-summary"><a class="header" href="#chapter-summary">Chapter summary</a></h2>
 <ul>

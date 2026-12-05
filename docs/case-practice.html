@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-10e3a28f.js";
+            window.path_to_searchindex_js = "searchindex-adace877.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-badb40e2.js"></script>
@@ -179,7 +179,7 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="case-practice"><a class="header" href="#case-practice">Case practice</a></h1>
-<p>These original questions test reasoning, not familiarity with recalled exam wording. Select the best answer under the stated constraints before reading the rationales.</p>
+<p>These original questions test reasoning, not familiarity with recalled exam wording. Select the best answer for Cases 1–12. For Cases 13–16, select exactly the stated number of answers. Work through the questions before reading the rationales.</p>
 <h2 id="case-1-a-delayed-credit"><a class="header" href="#case-1-a-delayed-credit">Case 1 A delayed credit</a></h2>
 <p>A credit tool times out immediately after submission. The assistant has no receipt. What should happen next?</p>
 <p>A. Submit the same credit with a new operation identifier.
@@ -252,6 +252,34 @@ D. Treat the authorization regression as a blocking issue and fix it before rele
 B. A large team of agents voting on the rule.
 C. An open-ended research agent with unlimited retries.
 D. A long conversation that reconstructs the rule from memory each time.</p>
+<h2 id="case-13-missing-inspection-tag"><a class="header" href="#case-13-missing-inspection-tag">Case 13 Missing inspection tag</a></h2>
+<p>A maintenance assistant can quote an inspection tag when shown a short excerpt. In some long packets it misses tags that an operator can see between routine entries. You must test whether position matters, and the operator needs to see which sections the assistant actually checked. <strong>Select two.</strong></p>
+<p>A. Compare a short packet with an unrelated long packet from another depot.</p>
+<p>B. Move the same tagged entry through the same packet, holding the question and model settings fixed, and compare exact-tag recall.</p>
+<p>C. Record a section as clear whenever the final answer does not cite it.</p>
+<p>D. Track each section’s review status and retain the exact tag and source anchor outside the chat summary.</p>
+<p>E. Select the finding with the highest self-reported confidence as proof of coverage.</p>
+<h2 id="case-14-migrating-booking-records"><a class="header" href="#case-14-migrating-booking-records">Case 14 Migrating booking records</a></h2>
+<p>A museum is importing room reservations. A reservation may have several setup windows. The extra staff requirement for each window may be <code>0</code>, “venue provides staff,” or listed in a supplement that the team has not received. The import must preserve those differences and allow staff to check each value. <strong>Select three.</strong></p>
+<p>A. Represent the setup windows as a list, with a typed status and value for each window.</p>
+<p>B. Use <code>0</code> provisionally whenever a value is absent so the import can finish.</p>
+<p>C. Keep source text and location for supported values; record the unavailable supplement separately.</p>
+<p>D. Retry the unchanged reservation whenever the supplement is absent.</p>
+<p>E. After checking shape, validate extracted values and evidence against the reservation before accepting them.</p>
+<h2 id="case-15-one-fixture-and-one-private-integration"><a class="header" href="#case-15-one-fixture-and-one-private-integration">Case 15 One fixture and one private integration</a></h2>
+<p>A maintainer needs a personal connector only in a single repository, without sharing its configuration. A separate test fixture update must change one of two identical values in the same file; the other value is a control and must stay unchanged. <strong>Select two.</strong></p>
+<p>A. Install the connector at <code>local</code> scope.</p>
+<p>B. Install the connector at <code>project</code> scope and give it your own credentials.</p>
+<p>C. Install the connector at <code>user</code> scope and only mention it in this repository’s instructions.</p>
+<p>D. Read the file and target the fixture by including surrounding text that identifies it uniquely.</p>
+<p>E. Set <code>replace_all: true</code> on the repeated value and treat both changes as one logical edit.</p>
+<h2 id="case-16-a-batch-finishes-with-an-incomplete-report"><a class="header" href="#case-16-a-batch-finishes-with-an-incomplete-report">Case 16 A batch finishes with an incomplete report</a></h2>
+<p>An archive split a long report into three parts. The first and third results passed validation. The second part returned a temporary service error. An operator also re-imported the same results file by mistake. What should the recovery job do before publishing this report? <strong>Select three.</strong></p>
+<p>A. Count three successful imports as evidence of three completed parts.</p>
+<p>B. Use the manifest and result IDs to keep one validated result per part; don’t count the replay as new work.</p>
+<p>C. Confirm that the final merge covers all three planned source ranges for the same report revision.</p>
+<p>D. Mark the missing part as empty and publish because its response contained no rows.</p>
+<p>E. Retry the failed part under its existing logical ID with bounded attempts, and withhold publication if it still cannot be validated.</p>
 
                     </main>
 
