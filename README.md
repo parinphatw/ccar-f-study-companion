@@ -12,6 +12,10 @@ Run `mdbook build` from this directory, then `touch docs/.nojekyll`. Output is c
 
 The Mermaid preprocessor uses checked-in SVGs. An ordinary book build does not need Node.js, a browser, internet access, or a remote diagram service. It fails if a Mermaid source block has no matching rendered SVG.
 
+## Update the interactive mock exam
+
+The explanatory chapter is `src/mock-exam.md`. The exam itself is a separate self-contained HTML asset under `src/mock-exam/`, so the guide's search does not include its embedded answer key. To import a new verified standalone build of Form A, run `python3 scripts/import_mock_exam.py /path/to/ccar-f-form-a.html`, rebuild the book as above, and run `python3 scripts/check_mock_exam.py`. The importer retains the playable questions and explanations but excludes internal source annotations and local metadata.
+
 ## Edit and render diagrams
 
 1. Edit the fenced `mermaid` block in the chapter Markdown. Include one-line `accTitle:` and `accDescr:` fields, which become the accessible image description and caption.
