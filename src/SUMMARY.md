@@ -26,7 +26,7 @@
 # Practice & reference
 
 - [Case practice](case-practice.md)
-- [Mock exam: Form A](mock-exam.md)
+- [Mock exams: Forms A and B](mock-exam.md)
 - [Answers and explanations](answers-and-explanations.md)
 - [Review checklist](review-checklist.md)
 - [Official objective coverage map](official-objective-coverage-map.md)
