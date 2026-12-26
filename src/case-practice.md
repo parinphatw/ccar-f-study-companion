@@ -2,7 +2,7 @@
 
 These original questions test reasoning, not familiarity with recalled exam wording. Select the best answer for Cases 1–12. For Cases 13–16, select exactly the stated number of answers. Work through the questions before reading the rationales.
 
-For a full-length diagnostic with scoring after submission, take [Mock exam: Form A](mock-exam.md).
+For a full-length diagnostic with scoring after submission, choose [Form A or Form B](mock-exam.md).
 
 ## Case 1 A delayed credit
 
